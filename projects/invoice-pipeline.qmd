@@ -1,0 +1,143 @@
+---
+title: "Invoice Delivery Engine, Proven Invoice by Invoice"
+description: "Country-by-country Access databases replaced by one Python and SQL engine: over 200,000 invoices delivered, each one checked against the system that received it."
+date: 2026-12-15
+categories: [Python, SQL, Reconciliation, Git]
+image: ../images/edms-flow.svg
+---
+
+```{=html}
+<span class="status-line live"><span class="dot"></span>Live · runs every day in four countries</span>
+```
+
+*At a global distributor, Belgium, since November 2026. Everything here is anonymised: no customer names, paths or system details.*
+
+## The problem
+
+Every invoice the company issues in Asia Pacific has to reach a document management system, where customers and the tax team find it. Each country did this with its own copy of an old Access database: hundreds of saved queries, VBA in between, edited by hand whenever a country needed something different. It moved one invoice every 6 to 18 seconds, it ran only when someone started it, and nobody could say which invoices had actually arrived. "Sent" was assumed, not checked.
+
+One country had a backlog of about 300,000 files across nine years, some of those years never sent at all. Two more countries had nothing yet.
+
+```{=html}
+<div class="ba-pair">
+  <figure class="before"><span class="ba-tag">Before</span><img src="../images/edms-before.svg" alt="Before: one Access database per country"><figcaption>Before · one hand-made database per country, no proof of delivery</figcaption></figure>
+  <figure class="after"><span class="ba-tag">After</span><img src="../images/edms-flow.svg" alt="After: one engine with a reconciliation loop"><figcaption>After · one engine, and nothing counts until the receiving system proves it</figcaption></figure>
+</div>
+```
+
+## What I built
+
+```{=html}
+<div class="featured-new">
+  <div class="fn-label"><span class="spark">&#9733;</span>One engine instead of a database per country</div>
+  <h3>A new country is a settings file, not a new database</h3>
+  <p>A Python engine that reads the invoice PDFs, parses their names, matches each one to the ERP with SQL, builds the XML the document system expects and delivers it. Each country is one settings file: its folders, naming rules, languages and ERP views. Every file sits in one state database with exactly one state and, if it was set aside, one reason. A daily scheduled run handles new invoices; the backlog goes in overnight batches of up to 20,000.</p>
+</div>
+```
+
+The parts that matter most are the ones that make it safe to leave alone:
+
+- **Nothing is ever sent twice.** An XML is marked as being sent before it is copied, and before staging the engine checks the same invoice, language and date across every country's state. A run that stops halfway resumes where it was.
+- **Exceptions get a name, not a shrug.** Missing purchase orders, duplicates, voided and re-issued invoices, invoices split across several tax numbers: each has a reason code, its own folder and a line on a review list the country team can act on.
+- **Bad settings are refused.** A typo or a placeholder in a country's file stops the run before it touches anything.
+- **Every change goes through Git and 250+ automated tests.** I use AI to write code faster; the tests and the reconciliation decide whether it is right.
+
+## The reconciliation: validating against the source
+
+This is the part I would show first. Delivering a file is easy; proving it arrived is the job. After each batch, the document system's operator sends an export of what was loaded. The engine matches every row back to what was sent, by invoice number and PDF size, and sorts each document into one of three outcomes:
+
+| Outcome | Meaning | What happens |
+|---|---|---|
+| Matched | exactly one row in the export, same size | proven; the original moves to the archive |
+| Multiple | the invoice appears more than once | proven, and the extra copies go to the operator to remove |
+| Not found | no row | stays where it is; nothing moves until it is explained |
+
+Only proven originals are ever archived. A year counts as done when every one of its batches is proven, not when the last one was sent.
+
+```{=html}
+<div class="code-tour">
+  <div class="ct-head"><span class="ct-dots"><i></i><i></i><i></i></span><span class="ct-file">reconcile (simplified)</span></div>
+  <div class="ct-tabs">
+    <button class="ct-tab on">SQL: what is still unproven</button>
+    <button class="ct-tab">Python: the match</button>
+    <button class="ct-tab">Country settings</button>
+  </div>
+  <div class="ct-body">
+    <div class="ct-panel on">
+      <pre><span class="cm">-- Per batch and year: how much is proven, how much is not.</span>
+<span class="kw">SELECT</span> f.batch,
+       strftime(<span class="st">'%Y'</span>, f.invoice_date)          <span class="kw">AS</span> year,
+       <span class="fn">COUNT</span>(*)                                <span class="kw">AS</span> sent,
+       <span class="fn">SUM</span>(r.outcome <span class="kw">IN</span> (<span class="st">'MATCHED'</span>, <span class="st">'MULTIPLE'</span>)) <span class="kw">AS</span> proven,
+       <span class="fn">SUM</span>(r.outcome <span class="kw">IS NULL</span>)                 <span class="kw">AS</span> waiting
+<span class="kw">FROM</span> files f
+<span class="kw">LEFT JOIN</span> reconcile r <span class="kw">ON</span> r.file_id = f.id
+<span class="kw">WHERE</span> f.state = <span class="st">'BULK_SENT'</span>
+<span class="kw">GROUP BY</span> f.batch, year
+<span class="kw">ORDER BY</span> f.batch, year;</pre>
+      <div class="ct-note"><h5>One question, answered in SQL</h5>"Is this year finished?" is a query, not a feeling. The same counts feed the status page, so managers see the number the archive step will act on.</div>
+    </div>
+    <div class="ct-panel">
+      <pre><span class="cm"># Every export row belongs to one sent document only.</span>
+<span class="kw">def</span> <span class="fn">outcome</span>(doc, rows_by_invoice):
+    rows = rows_by_invoice.get(doc.invoice_no, [])
+    same = [r <span class="kw">for</span> r <span class="kw">in</span> rows <span class="kw">if</span> r.size == doc.pdf_size]
+    <span class="kw">if</span> <span class="kw">not</span> same:
+        <span class="kw">return</span> <span class="st">"NOT_FOUND"</span>, <span class="fn">explain</span>(doc, rows)
+    <span class="kw">if</span> <span class="fn">len</span>(same) > 1:
+        <span class="kw">return</span> <span class="st">"MULTIPLE"</span>, [r.object_id <span class="kw">for</span> r <span class="kw">in</span> same]
+    <span class="kw">return</span> <span class="st">"MATCHED"</span>, same[0].object_id</pre>
+      <div class="ct-note"><h5>No silent near-misses</h5>A row with the right invoice but the wrong date or size is not counted as proven. <code>explain</code> says why ("date has day and month swapped", "size differs") so a person can decide.</div>
+    </div>
+    <div class="ct-panel">
+      <pre><span class="cm"># One country = one file like this.</span>
+code: XX
+languages: [EN, LOCAL]
+names:
+  invoice:     <span class="st">'^(?P&lt;inv&gt;\d{2}[A-Z]\d{6})\.pdf$'</span>
+  credit_note: <span class="st">'^CN-(?P&lt;inv&gt;\d+)\.pdf$'</span>
+erp:
+  view: <span class="st">INVOICE_HEADERS_BY_YEAR</span>
+  missing_po: <span class="st">warn</span>
+prod:
+  originals_stay: <span class="kw">true</span>   <span class="cm"># the owner's folder: never move</span></pre>
+      <div class="ct-note"><h5>Configuration, checked</h5>Adding a country meant writing one of these, a dry run against real folders, and a small first batch checked in the target system. Two countries went live in a week this way.</div>
+    </div>
+  </div>
+</div>
+```
+
+## An example case: one night's batch
+
+```{=html}
+<div class="featured-new">
+  <div class="fn-label"><span class="spark">&#9733;</span>20,000 invoices, delivered, proven, archived</div>
+  <h3>From the outbox to the archive in a day and a half</h3>
+  <p><strong>Evening:</strong> the engine packs 20,000 invoices of the backlog into one batch, verifies every PDF and XML against its manifest, and copies it to the bulk folder. <strong>Overnight:</strong> the document system loads it. <strong>Next day:</strong> the operator's export arrives, this time without its header line. The engine recognises the server's column layout instead of failing, and the reconciliation comes back with 19,997 matched and 3 invoices loaded twice. Those three go to the operator with their object IDs; the 20,000 originals move to the archive in about 4.7 hours, with 0 failures; the local copies are deleted to free the disk.</p>
+</div>
+```
+
+The interesting moment came one step earlier. The archive step once reported "nothing to do" for a proven batch, finishing in under a second. Too fast for 20,000 files: a setting that should only have protected another country's folders had been read for this one too. The proof was there, the files had not moved, and the summary said so plainly. I split the setting in two, added a test that only the owners' folders can keep their originals, and the rerun archived all 20,000. A number that looks wrong is the cheapest bug report there is.
+
+## Reporting
+
+The engine publishes its own status. After every daily run it rebuilds a documentation site with a live front page: documents per country and state, batches in flight, what is waiting and why. The tax team checks that page instead of waiting for an update. Behind it sit the quarter and KPI reporting I prepare for my manager: volumes, exceptions closed, how far each country's history has got.
+
+## Outcome
+
+- <mark>Four countries live in five weeks</mark>, each running unattended every day.
+- <mark>Over 200,000 invoices delivered and proven one to one</mark> in the receiving system, including nine years of one country's backlog, some never sent before.
+- From 6 to 18 seconds per invoice to <mark>20,000 in one overnight batch</mark>.
+- <mark>0 invoices sent twice</mark>; every set-aside file has a reason and an owner.
+
+```{=html}
+<div class="reveal-compare" role="button" tabindex="0" aria-label="Before and after. Drag across, or press Enter, to switch between them.">
+  <div class="rc-layer rc-after"><div class="rc-content"><h4>After</h4><p>One Python and SQL engine, one settings file per country, a daily run, overnight batches, and a reconciliation that proves every invoice before its original is archived.</p><p class="touch">My touch: the system that receives the data gets the last word. Nothing is "done" until its own export says so.</p></div></div>
+  <div class="rc-layer rc-before"><div class="rc-cells"></div><div class="rc-content"><h4>Before</h4><p>A copy of an Access database per country, one invoice every 6 to 18 seconds, started by hand, with no record of what arrived.</p></div></div>
+  <span class="rc-prompt"><span class="dot"></span></span>
+</div>
+```
+
+```{=html}
+<p class="stack-line"><strong>Stack:</strong> Python, SQL (ERP views over ODBC, SQLite state), XML, YAML settings, Git, pytest (250+ tests), Windows scheduled tasks, Quarto status site</p>
+```

@@ -41,9 +41,9 @@ page-layout: full
 
       <div class="pills in d4">
         <span class="here" id="here" tabindex="0" role="button"
-              aria-label="Currently living in Amsterdam. Activate to see where else I have been.">
+              aria-label="Currently living in Mechelen, Belgium. Activate to see where else I have been.">
           <b><i></i><span class="lab">Currently living in:</span>
-          <span class="city" id="city">Amsterdam</span></b></span>
+          <span class="city" id="city">Mechelen</span></b></span>
       </div>
 
       <div class="deck-area in d5">
@@ -157,6 +157,18 @@ page-layout: full
   </div>
 
   <div class="grid">
+    <a class="card" href="projects/invoice-pipeline.html">
+      <div class="shot">
+        <span class="lay b"><img src="images/edms-before.svg" alt="" draggable="false"></span>
+        <span class="lay a"><img src="images/edms-flow.svg" alt="" draggable="false"></span>
+        <span class="edge"></span><span class="tag"></span>
+      </div>
+      <div class="body"><h3>200,000 invoices, each one proven</h3>
+        <p>A copy of an old Access database per country, one invoice every few seconds, and nobody sure
+          what had actually arrived. One Python and SQL engine now, and nothing counts as done until
+          the receiving system's own export says so.</p>
+        <span class="chip">4 countries, 5 weeks</span></div>
+    </a>
     <a class="card" href="projects/email-pipeline.html">
       <div class="shot">
         <span class="lay b"><img src="images/sub-before-1.png" alt="" draggable="false"></span>
@@ -200,17 +212,6 @@ page-layout: full
         <p>A Fama and French model with a regulation dummy, run across the top five cryptoassets.
           The EU answer and the US answer turned out to be very different.</p>
         <span class="chip">my thesis, in one chart</span></div>
-    </a>
-    <a class="card" href="projects/cinema-model.html">
-      <div class="shot">
-        <span class="lay b"><img src="images/cinema-cover.svg" alt="" draggable="false"></span>
-        <span class="lay a"><img src="images/cinema-compare.svg" alt="" draggable="false"></span>
-        <span class="edge"></span><span class="tag"></span>
-      </div>
-      <div class="body"><h3>From scanned paper to a valuation</h3>
-        <p>Somebody handed me a stack of scanned statements and asked what the business was worth.
-          I built the whole model from the paper up.</p>
-        <span class="chip">paper → a case for funding</span></div>
     </a>
     <a class="card" href="projects/index.html">
       <div class="shot">

@@ -3,8 +3,10 @@ title: "About me"
 ---
 
 I'm Riccardo. I studied finance at Tor Vergata in Rome, did a stint at ING in Milan, a summer at
-Baird in New York, and some advisory work between Palermo and Milan. Most recently I spent a year
-on financial management and budgetary reporting at an EU agency in Amsterdam.
+Baird in New York, and some advisory work between Palermo and Milan. Then a year on financial management and budgetary reporting at an EU agency in Amsterdam.
+Since November 2026 I am a finance data analyst on the financial systems team of a global
+distributor in Belgium, where I built the engine that delivers and reconciles its Asia Pacific
+invoices, and look after the tax and close reporting around it.
 
 What I actually do is narrower than any of that sounds. Behind almost every number an organisation
 reports there is a person exporting a file and filtering it by hand. I find those people, work out
@@ -35,7 +37,7 @@ because a tool nobody can run after I leave is not a tool, it is a liability wit
 ```{=html}
 <div class="chips">
   <span>Python</span><span>SQL</span><span>Power BI &amp; DAX</span><span>SAP Datasphere</span>
-  <span>Databricks</span><span>VBA</span><span>Stata</span><span>Quarto</span>
+  <span>Databricks</span><span>Git</span><span>VBA</span><span>Stata</span><span>Quarto</span>
 </div>
 ```
 
@@ -45,6 +47,9 @@ I have also touched Azure, R, Matlab, LaTeX and Power Query at various points.
 
 ```{=html}
 <div class="timeline">
+  <div class="t-item"><div class="when">2026 to now</div>
+    <div class="what">Finance data analyst, financial systems</div>
+    <div class="where">Global distributor, Mechelen, Belgium</div></div>
   <div class="t-item"><div class="when">2025 to 2026</div>
     <div class="what">Financial management &amp; budgetary reporting</div>
     <div class="where">European Union agency, Amsterdam</div></div>

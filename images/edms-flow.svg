@@ -1,0 +1,41 @@
+<svg viewBox="0 0 800 500" xmlns="http://www.w3.org/2000/svg" font-family="IBM Plex Mono, monospace" font-size="13">
+<rect width="800" height="500" fill="#141417"/>
+<defs><marker id="a" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto"><path d="M0 0L8 4L0 8z" fill="#F5A623"/></marker></defs>
+<text x="400" y="52" fill="#EDEDF0" text-anchor="middle" font-size="17">After: one engine, every invoice proven</text>
+<g fill="#1A1A1F">
+<rect x="30" y="95" width="160" height="100" stroke="#9A9AA6" stroke-opacity="0.8"/>
+<rect x="225" y="95" width="160" height="100" stroke="#9A9AA6" stroke-opacity="0.8"/>
+<rect x="420" y="95" width="160" height="100" stroke="#9A9AA6" stroke-opacity="0.8"/>
+<rect x="615" y="95" width="160" height="100" stroke="#45454F"/>
+<rect x="420" y="285" width="160" height="100" stroke="#34D399" stroke-opacity="0.9"/>
+<rect x="225" y="285" width="160" height="100" stroke="#9A9AA6" stroke-opacity="0.8"/>
+</g>
+<g stroke="#9A9AA6" stroke-opacity="0.8" fill="none">
+<path d="M190 145h27" marker-end="url(#a)"/><path d="M385 145h27" marker-end="url(#a)"/><path d="M580 145h27" marker-end="url(#a)"/>
+<path d="M695 195 V335 H588" marker-end="url(#a)"/><path d="M420 335h-27" marker-end="url(#a)"/>
+</g>
+<g text-anchor="middle">
+<text x="110" y="128" fill="#EDEDF0">Source folders</text>
+<text x="110" y="152" fill="#9A9AA6" font-size="11">read the PDFs,</text>
+<text x="110" y="170" fill="#9A9AA6" font-size="11">parse the names</text>
+<text x="305" y="128" fill="#EDEDF0">ERP match</text>
+<text x="305" y="152" fill="#9A9AA6" font-size="11">SQL on the ERP</text>
+<text x="305" y="170" fill="#9A9AA6" font-size="11">views, per country</text>
+<text x="500" y="128" fill="#EDEDF0">Deliver</text>
+<text x="500" y="152" fill="#9A9AA6" font-size="11">XML + PDF, daily,</text>
+<text x="500" y="170" fill="#9A9AA6" font-size="11">or 20,000 a night</text>
+<text x="695" y="128" fill="#9A9AA6">Document system</text>
+<text x="695" y="152" fill="#9A9AA6" font-size="11">loads them; its</text>
+<text x="695" y="170" fill="#9A9AA6" font-size="11">export comes back</text>
+<text x="500" y="318" fill="#34D399">Reconcile</text>
+<text x="500" y="342" fill="#9A9AA6" font-size="11">invoice number +</text>
+<text x="500" y="360" fill="#9A9AA6" font-size="11">PDF size, one to one</text>
+<text x="305" y="318" fill="#EDEDF0">Archive</text>
+<text x="305" y="342" fill="#9A9AA6" font-size="11">only proven</text>
+<text x="305" y="360" fill="#9A9AA6" font-size="11">originals move</text>
+</g>
+<text x="110" y="318" fill="#9A9AA6" text-anchor="middle" font-size="11">one state database:</text>
+<text x="110" y="336" fill="#9A9AA6" text-anchor="middle" font-size="11">every file has one</text>
+<text x="110" y="354" fill="#9A9AA6" text-anchor="middle" font-size="11">state and a reason</text>
+<text x="400" y="450" fill="#9A9AA6" text-anchor="middle" font-size="11">one Python engine · one settings file per country · 250+ tests · status site rebuilt after every run</text>
+</svg>

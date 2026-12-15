@@ -9,7 +9,7 @@ SHOTS = Path(__file__).parent / "shots"
 SHOTS.mkdir(exist_ok=True)
 
 PAGES = ["index.html", "about.html", "projects/index.html",
-         "projects/sap-dashboard.html", "projects/email-pipeline.html",
+         "projects/invoice-pipeline.html", "projects/sap-dashboard.html", "projects/email-pipeline.html",
          "projects/invoice-checker.html", "projects/docs-system.html",
          "projects/crypto-regulation.html", "projects/cinema-model.html"]
 
@@ -178,13 +178,13 @@ with sync_playwright() as p:
     # ---- projects listing is hand built, not Quarto's default grid -------
     pg = b.new_page(viewport={"width": 1440, "height": 1000}, device_scale_factor=2)
     pg.goto(BASE + "projects/index.html", wait_until="networkidle"); pg.wait_for_timeout(1500)
-    chk("projects page uses the site's own cards", pg.locator(".grid > .card").count() == 6,
+    chk("projects page uses the site's own cards", pg.locator(".grid > .card").count() == 7,
         f"cards={pg.locator('.grid > .card').count()}")
     chk("no leftover Quarto listing markup",
         pg.locator(".quarto-listing, .quarto-grid-item, .listing-actions-group").count() == 0)
     chk("every listing card shows before and after",
-        pg.locator(".grid > .card .lay.b img").count() == 6
-        and pg.locator(".grid > .card .lay.a img").count() == 6)
+        pg.locator(".grid > .card .lay.b img").count() == 7
+        and pg.locator(".grid > .card .lay.a img").count() == 7)
     # one flat colour behind every frame, so no card carries its own brown or blue
     beds = pg.evaluate("""()=>[...new Set([...document.querySelectorAll('.shot .lay')]
         .map(l=>getComputedStyle(l).backgroundColor))]""")

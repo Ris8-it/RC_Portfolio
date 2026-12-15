@@ -3,7 +3,7 @@ title: "Projects"
 page-layout: full
 ---
 
-These are the six projects I have finished and am happy to put my name to. Most of them started
+These are the seven projects I have finished and am happy to put my name to. Most of them started
 as somebody's Monday morning job, and I enjoyed every one of them: working out what the report was
 really for, sitting with the people who had to use it, and getting to the point where the thing runs
 without anybody thinking about it. Each write-up follows the same shape, the problem as it actually
@@ -15,6 +15,21 @@ file paths and anything identifying comes out before a single one goes online.
 
 ```{=html}
 <div class="grid">
+  <a class="card" href="invoice-pipeline.html">
+    <div class="shot">
+      <span class="lay b"><img src="../images/edms-before.svg" alt="" draggable="false"></span>
+      <span class="lay a"><img src="../images/edms-flow.svg" alt="" draggable="false"></span>
+      <span class="edge"></span><span class="tag"></span>
+    </div>
+    <div class="body">
+      <h3>Invoice delivery engine</h3>
+      <p>Country-by-country Access databases replaced by one engine. Over 200,000 invoices delivered,
+        each one reconciled against the system that received it before its original was archived.</p>
+      <span class="tech"><i>Python</i><i>SQL</i><i>reconciliation</i><i>Git</i></span>
+      <span class="chip">4 countries, 5 weeks</span>
+    </div>
+  </a>
+
   <a class="card" href="sap-dashboard.html">
     <div class="shot">
       <span class="lay b"><img src="../images/rev-before-1.png" alt="" draggable="false"></span>
