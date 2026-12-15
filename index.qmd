@@ -159,8 +159,8 @@ page-layout: full
   <div class="grid">
     <a class="card" href="projects/invoice-pipeline.html">
       <div class="shot">
-        <span class="lay b"><img src="images/edms-before.svg" alt="" draggable="false"></span>
-        <span class="lay a"><img src="images/edms-flow.svg" alt="" draggable="false"></span>
+        <span class="lay b"><img src="images/edms-doc-access.png" alt="" draggable="false"></span>
+        <span class="lay a"><img src="images/edms-doc-status.png" alt="" draggable="false"></span>
         <span class="edge"></span><span class="tag"></span>
       </div>
       <div class="body"><h3>200,000 invoices, each one proven</h3>

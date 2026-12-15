@@ -10,7 +10,7 @@ image: ../images/edms-flow.svg
 <span class="status-line live"><span class="dot"></span>Live · runs every day in four countries</span>
 ```
 
-*At a global distributor, Belgium, since November 2026. Everything here is anonymised: no customer names, paths or system details.*
+*At a global distributor, Belgium, since November 2026. The screens come from the internal documentation site I wrote and keep up to date; company, vendor and system names are removed.*
 
 ## The problem
 
@@ -20,8 +20,8 @@ One country had a backlog of about 300,000 files across nine years, some of thos
 
 ```{=html}
 <div class="ba-pair">
-  <figure class="before"><span class="ba-tag">Before</span><img src="../images/edms-before.svg" alt="Before: one Access database per country"><figcaption>Before · one hand-made database per country, no proof of delivery</figcaption></figure>
-  <figure class="after"><span class="ba-tag">After</span><img src="../images/edms-flow.svg" alt="After: one engine with a reconciliation loop"><figcaption>After · one engine, and nothing counts until the receiving system proves it</figcaption></figure>
+  <figure class="before"><span class="ba-tag">Before</span><img src="../images/edms-doc-access.png" alt="Documentation page: what each step of the old Access database did, and what replaced it"><figcaption>Before · what each step of the old Access database did, next to what replaced it</figcaption></figure>
+  <figure class="after"><span class="ba-tag">After</span><img src="../images/edms-doc-status.png" alt="Documentation status page: documents in the document system and countries sending"><figcaption>After · the status page: 192,321 documents for one country in bulk, four countries sending daily</figcaption></figure>
 </div>
 ```
 
@@ -32,6 +32,19 @@ One country had a backlog of about 300,000 files across nine years, some of thos
   <div class="fn-label"><span class="spark">&#9733;</span>One engine instead of a database per country</div>
   <h3>A new country is a settings file, not a new database</h3>
   <p>A Python engine that reads the invoice PDFs, parses their names, matches each one to the ERP with SQL, builds the XML the document system expects and delivers it. Each country is one settings file: its folders, naming rules, languages and ERP views. Every file sits in one state database with exactly one state and, if it was set aside, one reason. A daily scheduled run handles new invoices; the backlog goes in overnight batches of up to 20,000.</p>
+</div>
+```
+
+```{=html}
+<div class="shots">
+  <figure><img src="../images/edms-before.svg" alt="The old setup: one database per country"><figcaption>What it replaced: one hand-made database per country</figcaption></figure>
+  <figure><img src="../images/edms-flow.svg" alt="The engine's flow with the reconciliation loop"><figcaption>The flow: nothing counts until the receiving system's export proves it</figcaption></figure>
+</div>
+```
+
+```{=html}
+<div class="shots single">
+  <figure><img src="../images/edms-doc-states.png" alt="Diagram of the seven states every file goes through"><figcaption>Every file has exactly one state; the documentation explains each in plain words for the business readers</figcaption></figure>
 </div>
 ```
 
@@ -53,6 +66,13 @@ This is the part I would show first. Delivering a file is easy; proving it arriv
 | Not found | no row | stays where it is; nothing moves until it is explained |
 
 Only proven originals are ever archived. A year counts as done when every one of its batches is proven, not when the last one was sent.
+
+```{=html}
+<div class="shots">
+  <figure><img src="../images/edms-doc-proof.png" alt="Table of every export and how many documents matched exactly"><figcaption>Every export, matched exactly; the differences column is where the real work is</figcaption></figure>
+  <figure><img src="../images/edms-doc-batches.png" alt="Table of every bulk batch with its size, delivery date and proof date"><figcaption>Every batch from packing to proof, kept current by the engine</figcaption></figure>
+</div>
+```
 
 ```{=html}
 <div class="code-tour">
@@ -114,6 +134,12 @@ prod:
   <div class="fn-label"><span class="spark">&#9733;</span>20,000 invoices, delivered, proven, archived</div>
   <h3>From the outbox to the archive in a day and a half</h3>
   <p><strong>Evening:</strong> the engine packs 20,000 invoices of the backlog into one batch, verifies every PDF and XML against its manifest, and copies it to the bulk folder. <strong>Overnight:</strong> the document system loads it. <strong>Next day:</strong> the operator's export arrives, this time without its header line. The engine recognises the server's column layout instead of failing, and the reconciliation comes back with 19,997 matched and 3 invoices loaded twice. Those three go to the operator with their object IDs; the 20,000 originals move to the archive in about 4.7 hours, with 0 failures; the local copies are deleted to free the disk.</p>
+</div>
+```
+
+```{=html}
+<div class="shots single">
+  <figure><img src="../images/edms-doc-shadow.png" alt="Chart of a shadow run: 13,309 ready to send, 395 set aside by reason"><figcaption>Before any real delivery, a shadow run: 97 % ready, and every file set aside counted by reason</figcaption></figure>
 </div>
 ```
 
