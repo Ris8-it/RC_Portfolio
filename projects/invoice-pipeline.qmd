@@ -3,7 +3,7 @@ title: "Invoice Delivery Engine, Proven Invoice by Invoice"
 description: "Country-by-country Access databases replaced by one Python and SQL engine: over 200,000 invoices delivered, each one checked against the system that received it."
 date: 2026-12-15
 categories: [Python, SQL, Reconciliation, Git]
-image: ../images/edms-flow.svg
+image: ../images/edms-doc-overview.svg
 ---
 
 ```{=html}
@@ -36,9 +36,8 @@ One country had a backlog of about 300,000 files across nine years, some of thos
 ```
 
 ```{=html}
-<div class="shots">
-  <figure><img src="../images/edms-before.svg" alt="The old setup: one database per country"><figcaption>What it replaced: one hand-made database per country</figcaption></figure>
-  <figure><img src="../images/edms-flow.svg" alt="The engine's flow with the reconciliation loop"><figcaption>The flow: nothing counts until the receiving system's export proves it</figcaption></figure>
+<div class="shots single">
+  <figure><img src="../images/edms-doc-overview.svg" alt="How an invoice travels from the country folder and the ERP, through the pipeline, to the document system"><figcaption>The pipeline: two inputs, one program, the document system; the next run confirms what it took</figcaption></figure>
 </div>
 ```
 
@@ -67,12 +66,6 @@ This is the part I would show first. Delivering a file is easy; proving it arriv
 
 Only proven originals are ever archived. A year counts as done when every one of its batches is proven, not when the last one was sent.
 
-```{=html}
-<div class="shots">
-  <figure><img src="../images/edms-doc-proof.png" alt="Table of every export and how many documents matched exactly"><figcaption>Every export, matched exactly; the differences column is where the real work is</figcaption></figure>
-  <figure><img src="../images/edms-doc-batches.png" alt="Table of every bulk batch with its size, delivery date and proof date"><figcaption>Every batch from packing to proof, kept current by the engine</figcaption></figure>
-</div>
-```
 
 ```{=html}
 <div class="code-tour">
@@ -134,12 +127,6 @@ prod:
   <div class="fn-label"><span class="spark">&#9733;</span>20,000 invoices, delivered, proven, archived</div>
   <h3>From the outbox to the archive in a day and a half</h3>
   <p><strong>Evening:</strong> the engine packs 20,000 invoices of the backlog into one batch, verifies every PDF and XML against its manifest, and copies it to the bulk folder. <strong>Overnight:</strong> the document system loads it. <strong>Next day:</strong> the operator's export arrives, this time without its header line. The engine recognises the server's column layout instead of failing, and the reconciliation comes back with 19,997 matched and 3 invoices loaded twice. Those three go to the operator with their object IDs; the 20,000 originals move to the archive in about 4.7 hours, with 0 failures; the local copies are deleted to free the disk.</p>
-</div>
-```
-
-```{=html}
-<div class="shots single">
-  <figure><img src="../images/edms-doc-shadow.png" alt="Chart of a shadow run: 13,309 ready to send, 395 set aside by reason"><figcaption>Before any real delivery, a shadow run: 97 % ready, and every file set aside counted by reason</figcaption></figure>
 </div>
 ```
 
