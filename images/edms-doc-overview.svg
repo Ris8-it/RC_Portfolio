@@ -1,0 +1,89 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="322" viewBox="0 0 1000 322" role="img" aria-labelledby="t d">
+  <title id="t">How an invoice travels from the country folder to EDMS</title>
+  <desc id="d">Two inputs: the country folder, where the team saves the PDFs, and ERP, read only, for the invoice details. On the office PC the pipeline recognises, matches and prepares each invoice, then places the PDF and then the XML in the EDMS drop folder. EDMS collects them into its archive. At the next run the pipeline confirms what EDMS took. Every run ends with a summary on the status page and in Excel lists.</desc>
+  <defs>
+    <style>
+      text { font-family: "Segoe UI", system-ui, Arial, sans-serif; fill: #1d252d; text-anchor: middle; }
+      .t  { font-size: 17px; font-weight: 650; }
+      .s  { font-size: 14px; fill: #59636e; }
+      .tw { font-size: 19px; font-weight: 650; fill: #fff; }
+      .sw { font-size: 14px; fill: #d2d9e0; }
+      .g  { font-size: 13px; font-weight: 700; letter-spacing: .06em; text-anchor: start; }
+      .pl { font-size: 13px; fill: #36404b; }
+      .grp { stroke-width: 1.5; stroke-dasharray: 6 5; }
+    </style>
+    <marker id="ak" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#36404b"/></marker>
+    <marker id="ap" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#8a73cc"/></marker>
+    <marker id="ag" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#0b7a1a"/></marker>
+    <clipPath id="pc"><rect x="242" y="58" width="268" height="120" rx="10"/></clipPath>
+  </defs>
+  <rect x="16" y="12" width="178" height="296" rx="14" fill="#fffcf8" stroke="#b4530a" stroke-width="1.5" stroke-dasharray="6 5"/>
+  <rect x="30" y="24" width="75" height="24" rx="12" fill="#ffffff" stroke="#b4530a"/>
+  <text class="g" x="42" y="40.5" style="fill:#8f4108">INPUTS</text>
+  <rect x="226" y="12" width="300" height="296" rx="14" fill="#fcfbff" stroke="#8a73cc" stroke-width="1.5" stroke-dasharray="6 5"/>
+  <rect x="240" y="24" width="93" height="24" rx="12" fill="#ffffff" stroke="#8a73cc"/>
+  <text class="g" x="252" y="40.5" style="fill:#5b3fa6">OFFICE PC</text>
+  <rect x="648" y="12" width="336" height="296" rx="14" fill="#f9fdfa" stroke="#0b7a1a" stroke-width="1.5" stroke-dasharray="6 5"/>
+  <rect x="662" y="24" width="63" height="24" rx="12" fill="#ffffff" stroke="#0b7a1a"/>
+  <text class="g" x="674" y="40.5" style="fill:#0b7a1a">EDMS</text>
+  <g transform="translate(0 4)">
+
+  <!-- ===== inputs ===== -->
+
+  <rect x="32" y="58" width="146" height="120" rx="10" fill="#fdf3ea" stroke="#b4530a" stroke-width="1.5"/>
+  <path d="M85 76 h14 l5 6 h22 v22 h-41 z" fill="#fff" stroke="#b4530a" stroke-width="1.5"/>
+  <text class="t" x="105" y="134">Country folder</text>
+  <text class="s" x="105" y="158">PDFs from the team</text>
+
+  <g>
+    <path d="M75 206 v20 a30 7 0 0 0 60 0 v-20" fill="#fdf3ea" stroke="#b4530a" stroke-width="1.5"/>
+    <ellipse cx="105" cy="206" rx="30" ry="7" fill="#fff" stroke="#b4530a" stroke-width="1.5"/>
+    <text class="t" x="105" y="258">ERP</text>
+    <text class="s" x="105" y="278">invoice details,</text>
+    <text class="s" x="105" y="296">read only</text>
+  </g>
+
+  <!-- ===== office PC ===== -->
+
+  <rect x="242" y="58" width="268" height="120" rx="10" fill="#1d252d"/>
+  <rect x="242" y="58" width="268" height="5" fill="#00aa13" clip-path="url(#pc)"/>
+  <text class="tw" x="376" y="96">EDMS pipeline</text>
+  <text class="sw" x="376" y="122">Recognise · Match · Prepare</text>
+  <text class="sw" x="376" y="142">then Deliver and Confirm</text>
+  <text class="sw" x="376" y="163" style="font-size:13px;fill:#aeb8c2">one program for every country</text>
+
+  <path d="M376 180 V214" stroke="#8a73cc" stroke-width="1.75" marker-end="url(#ap)"/>
+  <rect x="242" y="218" width="268" height="68" rx="10" fill="#fff" stroke="#cbd2d9" stroke-width="1.5"/>
+  <text class="t" x="376" y="245" style="font-size:16px">Summary after every run</text>
+  <text class="s" x="376" y="268">status page and Excel lists</text>
+
+  <!-- ===== EDMS ===== -->
+
+  <rect x="666" y="58" width="140" height="120" rx="10" fill="#fff" stroke="#0b7a1a" stroke-width="1.5"/>
+  <path d="M715 76 h14 l5 6 h22 v22 h-41 z" fill="#edf7ef" stroke="#0b7a1a" stroke-width="1.5"/>
+  <text class="t" x="736" y="134">Drop folder</text>
+  <text class="s" x="736" y="158">watched by EDMS</text>
+
+  <path d="M808 118 H832" stroke="#0b7a1a" stroke-width="1.75" marker-end="url(#ag)"/>
+
+  <rect x="836" y="58" width="132" height="120" rx="10" fill="#edf7ef" stroke="#0b7a1a" stroke-width="1.5"/>
+  <text class="t" x="902" y="104" style="fill:#0b7a1a">EDMS</text>
+  <text class="s" x="902" y="130">invoice archive;</text>
+  <text class="s" x="902" y="148">found and sent</text>
+  <text class="s" x="902" y="166">to customers</text>
+
+  <!-- input arrows -->
+  <path d="M180 118 H240" stroke="#36404b" stroke-width="1.75" marker-end="url(#ak)"/>
+  <path d="M138 222 H214 V156 H240" fill="none" stroke="#36404b" stroke-width="1.75" marker-end="url(#ak)"/>
+
+  <!-- ===== hand-over ===== -->
+  <path d="M512 104 H662" stroke="#0b7a1a" stroke-width="1.75" marker-end="url(#ag)"/>
+  <rect x="540" y="93" width="96" height="22" rx="11" fill="#fff" stroke="#c9e5cf"/>
+  <text class="pl" x="588" y="108.5">PDF, then XML</text>
+
+  <!-- confirm at the next run -->
+  <path d="M736 180 V244 H588 V156 H516" fill="none" stroke="#8a73cc" stroke-width="1.75" stroke-dasharray="4 4" marker-end="url(#ap)"/>
+  <rect x="658" y="201" width="180" height="22" rx="11" fill="#fff" stroke="#dcd3f1"/>
+  <text class="pl" x="748" y="216.5">next run: XML gone, in EDMS</text>
+  </g>
+</svg>
