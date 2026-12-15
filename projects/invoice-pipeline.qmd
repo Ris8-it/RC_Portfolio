@@ -37,7 +37,7 @@ One country had a backlog of about 300,000 files across nine years, some of thos
 
 The parts that matter most are the ones that make it safe to leave alone:
 
-- **Nothing is ever sent twice.** An XML is marked as being sent before it is copied, and before staging the engine checks the same invoice, language and date across every country's state. A run that stops halfway resumes where it was.
+- **Nothing is ever sent twice.** An XML is marked as being sent before it is copied, and before staging the engine checks the same invoice, language and date across every country's state. That check caught about 50,000 duplicates already loaded by other systems. A run that stops halfway resumes where it was.
 - **Exceptions get a name, not a shrug.** Missing purchase orders, duplicates, voided and re-issued invoices, invoices split across several tax numbers: each has a reason code, its own folder and a line on a review list the country team can act on.
 - **Bad settings are refused.** A typo or a placeholder in a country's file stops the run before it touches anything.
 - **Every change goes through Git and 250+ automated tests.** I use AI to write code faster; the tests and the reconciliation decide whether it is right.
@@ -126,6 +126,7 @@ The engine publishes its own status. After every daily run it rebuilds a documen
 ## Outcome
 
 - <mark>Four countries live in five weeks</mark>, each running unattended every day.
+- <mark>Over 250,000 files screened</mark>, about 50,000 of them duplicates other systems had already loaded: caught, not resent.
 - <mark>Over 200,000 invoices delivered and proven one to one</mark> in the receiving system, including nine years of one country's backlog, some never sent before.
 - From 6 to 18 seconds per invoice to <mark>20,000 in one overnight batch</mark>.
 - <mark>0 invoices sent twice</mark>; every set-aside file has a reason and an owner.
