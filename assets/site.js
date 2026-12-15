@@ -487,7 +487,7 @@
     var here = document.getElementById("here"), city = document.getElementById("city");
     if (!here || !city) return;
     var lab = here.querySelector(".lab");
-    var past = ["Rome", "Milan", "New York", "Palermo"], busy = false;
+    var past = ["Amsterdam", "Milan", "New York", "Rome", "Palermo"], busy = false;
     function cycle() {
       if (busy) return;
       busy = true;
@@ -499,7 +499,7 @@
         clearInterval(t);
         setTimeout(function () {
           lab.textContent = "Currently living in:";
-          city.textContent = "Amsterdam";
+          city.textContent = "Mechelen";
           busy = false;
         }, 850);
       }, 560);

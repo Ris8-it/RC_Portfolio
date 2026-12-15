@@ -42,144 +42,95 @@
     "text": "Before and after\n\n  AfterOne governed model in SAP Datasphere feeding Power BI live. Same definitions for every team, refreshed daily, traceable end to end.My touch: the real win was getting Finance and Procurement to agree on one definition of every field before a single line of the model was written.\n  BeforeMore than 20 reports, all pulled from SAP by hand every cycle, each one filtered inside its own workbook, and none of them agreeing with the next.\n  \n\nStack: SAP Datasphere, SQL, Power BI (live gateway), Python, Databricks"
   },
   {
-    "objectID": "projects/index.html",
-    "href": "projects/index.html",
-    "title": "Projects",
+    "objectID": "projects/invoice-checker.html",
+    "href": "projects/invoice-checker.html",
+    "title": "Invoice Reconciliation & Dashboard",
     "section": "",
-    "text": "These are the six projects I have finished and am happy to put my name to. Most of them started as somebody’s Monday morning job, and I enjoyed every one of them: working out what the report was really for, sitting with the people who had to use it, and getting to the point where the thing runs without anybody thinking about it. Each write-up follows the same shape, the problem as it actually was, what I built, and what changed afterwards, with numbers where I have them and the parts that did not work where they are worth reading about.\nThe screenshots are all sanitised, so some of them are blurrier than I would like. Names, logos, file paths and anything identifying comes out before a single one goes online.\n\n  \n    \n      \n      \n      \n    \n    \n      Revenue & expenditure pipeline\n      More than twenty reports pulled out of SAP by hand, each filtered inside somebody's own\n        workbook. One governed model now, refreshed overnight.\n      SAP DatasphereSQLPower BIPython\n      20 reports → 1 model\n    \n  \n\n  \n    \n      \n      \n      \n    \n    \n      Submission inbox\n      A VBA macro somebody wrote in 2014 and then left. It handled 500 submissions a week,\n        mostly, and when one went missing we found out a month later.\n      PythonregexOutlookPower BI\n      2014 macro → something readable\n    \n  \n\n  \n    \n      \n      \n      \n    \n    \n      Invoice reconciliation\n      Five extracts matched by eye once a month. It took most of a day and still missed things,\n        which is what happens when you ask a person to be a computer.\n      PythonautomationExcel\n      5 extracts → 1 click\n    \n  \n\n  \n    \n      \n      \n      \n    \n    \n      Documentation that stays true\n      Word files with broken links and nobody's name on them. If a thing only runs while I am\n        around, I have not built a solution, I have built a hostage situation.\n      QuartoMarkdownHTMLCSS\n      stale docs → rendered from source\n    \n  \n\n  \n    \n      \n      \n      \n    \n    \n      Did crypto regulation move the market?\n      A Fama and French model with a regulation dummy, run across the top five cryptoassets.\n        The EU answer and the US answer turned out to be very different.\n      econometricsEikonDatastreamFama-French\n      my thesis, in one chart\n    \n  \n\n  \n    \n      \n      \n      \n    \n    \n      From scanned paper to a valuation\n      Somebody handed me a stack of scanned statements and asked what the business was worth.\n        I built the whole model from the paper up.\n      financial analysisvaluationDCFExcel\n      paper → a case for funding\n    \n  \n\n\n\n  In progress\n  \n    A small fleet of agents.\n    Tools I am building to handle the tracking and triage I currently do by hand: prices and\n      statuses, drafting and sorting email, and rebuilding small utilities faster than I would write\n      them myself. It gets written up here once the pieces run together reliably, and not before."
+    "text": "Live and active"
   },
   {
-    "objectID": "projects/docs-system.html",
-    "href": "projects/docs-system.html",
-    "title": "Living Documentation System",
+    "objectID": "projects/invoice-checker.html#the-problem",
+    "href": "projects/invoice-checker.html#the-problem",
+    "title": "Invoice Reconciliation & Dashboard",
+    "section": "The problem",
+    "text": "The problem\nChecking supplier invoices meant combining 5 separate SAP extracts against a reference table in a static shared database, where each person uploaded and downloaded the latest version. Across several teams this turned into chaos: constant reminders, emails back and forth, and no certainty about which file was current. Each cycle covered more than 200 invoices and disputes, some open for years, across many procedure types.\n\n  BeforeBefore · five extracts merged into a shared static file\n  AfterAfter · one validated master file"
+  },
+  {
+    "objectID": "projects/invoice-checker.html#the-new-script",
+    "href": "projects/invoice-checker.html#the-new-script",
+    "title": "Invoice Reconciliation & Dashboard",
+    "section": "The new script",
+    "text": "The new script\n\n  ★The tool that ended the email chains\n  Drop five files in a folder, run, get one source of truth\n  A fully automated script packaged as a standalone EXE, so the team runs it without installing Python. It validates the file formats, extracts the data, applies all matching, transformation, checking and deduplication rules, archives the input files with timestamps, writes a run log, and produces a master CSV holding the full archive. On top of that sits an Excel view where each check is marked in its own colour, with a summary table built in, because the people reading it live in Excel.\n\n\n  The standalone EXE: no Python needed\n  Part of the matching and deduplication logic\n  The folder you simply drop the files into"
+  },
+  {
+    "objectID": "projects/invoice-checker.html#the-data-model",
+    "href": "projects/invoice-checker.html#the-data-model",
+    "title": "Invoice Reconciliation & Dashboard",
+    "section": "The data model",
+    "text": "The data model\nBehind the Excel view sits a clean, deduplicated model: a fact table of invoices and disputes joined to dimension tables for supplier, procedure type and status. The same structured approach that makes the dashboards trustworthy.\n\n  Fact table joined to supplier, procedure and status dimensions"
+  },
+  {
+    "objectID": "projects/invoice-checker.html#outcome",
+    "href": "projects/invoice-checker.html#outcome",
+    "title": "Invoice Reconciliation & Dashboard",
+    "section": "Outcome",
+    "text": "Outcome\nOne file everyone can trust, where there used to be five files and an argument. Around 10 hours of weekly work saved, plus the removal of manual checks that regularly produced wrong results. The script processes all extracts simultaneously and writes thousands of rows to the master file in seconds.\n\n  BeforeBefore · the manual reconciliation it replaced\n  AfterAfter · the summary it builds on its own, with a colour for each status"
+  },
+  {
+    "objectID": "projects/invoice-checker.html#before-and-after",
+    "href": "projects/invoice-checker.html#before-and-after",
+    "title": "Invoice Reconciliation & Dashboard",
+    "section": "Before and after",
+    "text": "Before and after\n\n  AfterDrop the files in a folder, run the EXE, get one checked master file where each status has its own colour, with a full log of the run.My touch: I shipped it as an EXE so nobody had to install Python. Adoption was instant because the tool asked nothing of the people using it.\n  BeforeFive SAP extracts merged by hand against a shared static file, passed around by email, with no certainty which version was current.\n  \n\nStack: Python (packaged EXE), data matching and deduplication, CSV master file, Excel reporting layer"
+  },
+  {
+    "objectID": "projects/email-pipeline.html",
+    "href": "projects/email-pipeline.html",
+    "title": "Email Pipeline & Submission Dashboard",
     "section": "",
     "text": "Live"
   },
   {
-    "objectID": "projects/docs-system.html#the-problem",
-    "href": "projects/docs-system.html#the-problem",
-    "title": "Living Documentation System",
+    "objectID": "projects/email-pipeline.html#the-problem",
+    "href": "projects/email-pipeline.html#the-problem",
+    "title": "Email Pipeline & Submission Dashboard",
     "section": "The problem",
-    "text": "The problem\nTeam documentation lived in Word files stuffed with pasted screenshots and links that broke over time. Versions drifted apart from one team to the next, nobody tracked the changes, and every update meant fixing the same things by hand all through the document, with fonts that did not match, logos that were too big, and highlights in every colour.\n\n  BeforeBefore · yes, there really was documentation like this, with several versions, notes scribbled down the right margin, and a name like v6_Final2\n  AfterAfter · one rendered, templated document, here a dashboard user guide"
+    "text": "The problem\nWeekly submission statistics depended on a VBA macro built in 2014 that downloaded one email per second, ran once a week, and locked the computer while it worked. Parsing email titles into fields produced wrong and missing values, so every run was followed by manual edits. The volume: around 500 submissions per week, on top of an archive of roughly 120,000 emails.\n\n  BeforeBefore · the weekly statistics in a fragile Excel file\n  AfterAfter · the live submission dashboard"
   },
   {
-    "objectID": "projects/docs-system.html#what-i-built",
-    "href": "projects/docs-system.html#what-i-built",
-    "title": "Living Documentation System",
-    "section": "What I built",
-    "text": "What I built\n\n  ★One template, every document\n  A documentation system built on Quarto and Markdown\n  Documents are written in Markdown inside a shared QMD template, with a single YAML header controlling everything: the title banner, the table of contents, syntax highlighting, and output to both HTML and PDF from the same source. One style.css carries the house colours, so every output looks identical regardless of who wrote it.\n\nThe result is interactive rather than static: a live table of contents, collapsable callout boxes, cross references between documents, and images and graphs that update with the underlying data instead of being pasted in. Links stay alive because they are part of the build, not copied by hand."
+    "objectID": "projects/email-pipeline.html#the-new-script",
+    "href": "projects/email-pipeline.html#the-new-script",
+    "title": "Email Pipeline & Submission Dashboard",
+    "section": "The new script",
+    "text": "The new script\n\n  ★The core of the rebuild\n  A Python tool that does in 30 seconds what used to take an hour\n  A small application with a GUI: pick the Outlook folder, pick the mode, run. It finds the right emails, puts every date into the same format, and runs 57 regex patterns to pull clean fields out of titles that are never written the same way twice. The patterns run from the most specific to the most general, so the messy cases get caught first.\n\nHere is the heart of the parser, the ordered pattern list that replaced years of manual correction:\n\n  Part of the 57-pattern parser, ordered most specific first\n  The GUI: pick a folder, pick a mode, run\n\nThe script can run automatically on computer start or manually for double checks, so the data is daily by default instead of weekly by ritual. It writes a clean CSV rather than Excel, which handles the 120,000-email archive without strain."
   },
   {
-    "objectID": "projects/docs-system.html#from-data-to-a-referenced-graph",
-    "href": "projects/docs-system.html#from-data-to-a-referenced-graph",
-    "title": "Living Documentation System",
-    "section": "From data to a referenced graph",
-    "text": "From data to a referenced graph\nThe other half of the system is how graphs get made. Instead of pasting a screenshot that goes stale, a chart is produced by a small data script and rendered into the document at build time. The same output can then be referenced and previewed from any other document, so one corrected number updates everywhere it appears.\n\n  BeforeBefore · a chart pasted in by hand, frozen the moment it was copied\n  AfterAfter · a scripted pipeline from source data to a rendered, reusable graph\n\nThe flow is end to end: source queries land in a downloads folder, a processor turns them into clean tables, those feed a shared dataset, and the chart is rendered straight into the page. Because the graph is generated rather than pasted, it carries the same styling everywhere and can be previewed and reused across documents without a single manual export."
+    "objectID": "projects/email-pipeline.html#behind-the-scenes",
+    "href": "projects/email-pipeline.html#behind-the-scenes",
+    "title": "Email Pipeline & Submission Dashboard",
+    "section": "Behind the scenes",
+    "text": "Behind the scenes\nA look at how the parser actually works. These snippets are simplified and anonymised, but the logic is the real thing.\n\n  email_master_downloader.py\n  \n    Ordered patterns\n    Date normalisation\n    Deduplication\n  \n  \n    \n      # Patterns run most specific first, so the messy\n# real titles are caught before the generic ones.\npatterns = [\n    re.compile(r'(\\d{4})\\s*-\\s*REF\\s+(\\d{1,4}/?\\d{0,4})', re.I),\n    re.compile(r'(\\d{4})\\s+REF\\s+(\\d{1,4}/?\\d{0,4})', re.I),\n    re.compile(r'-\\s*(\\d{4})\\s*-\\s*REF\\s+(\\d{1,4})', re.I),\n    re.compile(r'REF\\s+(\\d{1,4}/?\\d{0,4})', re.I),\n]\nfor rx in patterns:\n    m = rx.search(title)\n    if m:\n        return normalise(m.groups())\n      Why orderedPeople never write a subject line the same way twice. Sorting the patterns from most to least specific means a clean match wins before a loose one can grab the wrong fragment. Fifty-seven patterns cover the long tail without a single manual correction.\n    \n    \n      # Every date format people use, into one.\ndef normalise_date(raw):\n    for fmt in (\"%d/%m/%Y\", \"%d-%m-%Y\",\n                \"%d %b %Y\", \"%d.%m.%y\"):\n        try:\n            return datetime.strptime(raw, fmt)\n        except ValueError:\n            continue\n    return flag_for_review(raw)\n      No silent failuresA date that matches nothing is not dropped or guessed. It is flagged and surfaced in the dashboard, so the few genuine edge cases get a human glance instead of quietly corrupting a weekly total.\n    \n    \n      # Append only what is genuinely new.\nkey = [\"ref\", \"date\", \"type\"]\nmerged = pd.concat([master, incoming])\nmerged = merged.drop_duplicates(\n    subset=key, keep=\"last\")\nadded = len(merged) - len(master)\nlog(f\"appended {added} new rows\")\n      Idempotent runsRun it once or ten times, the archive stays correct. Deduplication on a composite key means a re-run never doubles a week, which is what made it safe to schedule on startup."
   },
   {
-    "objectID": "projects/docs-system.html#why-it-matters",
-    "href": "projects/docs-system.html#why-it-matters",
-    "title": "Living Documentation System",
-    "section": "Why it matters",
-    "text": "Why it matters\nThis is the quiet backbone of everything else here. Every tool I ship comes documented in this format, so it survives me being on holiday. The same YAML produces a clean web page for quick reference and a PDF for formal sign-off, from one file, with no reformatting.\n\n  BeforeBefore · another page from the old documentation, with its own formatting drift\n  AfterAfter · another page from the same system, rendered with TOC, callouts and styled code"
+    "objectID": "projects/email-pipeline.html#the-power-bi-rebuild",
+    "href": "projects/email-pipeline.html#the-power-bi-rebuild",
+    "title": "Email Pipeline & Submission Dashboard",
+    "section": "The Power BI rebuild",
+    "text": "The Power BI rebuild\nThe clean CSV feeds a rebuilt Power BI model, not a pile of pivot tables. The new structure uses organised folders and subfolders, dynamic measures written as DAX rather than copied cells, and a clean, deduplicated data model connected through SharePoint. It is a proper star schema: a central fact table of emails joined to dimension tables for date and category, so the dynamic graphs adapt to the latest weeks on their own.\n\n  Measures in organised folders, not scattered\n  Named measure groups and conformed tables\n  Star schema: fact table joined to dimensions"
   },
   {
-    "objectID": "projects/docs-system.html#outcome",
-    "href": "projects/docs-system.html#outcome",
-    "title": "Living Documentation System",
+    "objectID": "projects/email-pipeline.html#outcome",
+    "href": "projects/email-pipeline.html#outcome",
+    "title": "Email Pipeline & Submission Dashboard",
     "section": "Outcome",
-    "text": "Outcome\nInterconnected, linkable documents that can be reproduced in the same format every time. Managers get consistent reporting; the team gets documentation that is actually current. Video guides complement the written docs for onboarding."
+    "text": "Outcome\nAround 5 hours saved every week, plus the manual checks and corrections that no longer exist. The team now has consistent, clean data since 2019 and a dashboard that is always current. All documentation lives in QMD files rendered to HTML.\n\n  BeforeBefore · data highlighted and patched by hand\n  AfterAfter · a page from the live dashboard"
   },
   {
-    "objectID": "projects/docs-system.html#before-and-after",
-    "href": "projects/docs-system.html#before-and-after",
-    "title": "Living Documentation System",
+    "objectID": "projects/email-pipeline.html#before-and-after",
+    "href": "projects/email-pipeline.html#before-and-after",
+    "title": "Email Pipeline & Submission Dashboard",
     "section": "Before and after",
-    "text": "Before and after\n\n  AfterOne QMD template and one stylesheet rendering to interconnected HTML and PDF, with a live table of contents and cross references that never rot.My touch: one YAML header produces both the web page and the formal PDF, so there is never a second copy to keep in sync.\n  BeforeWord documents stuffed with pasted screenshots and links that broke over time, with versions quietly drifting apart from one team to the next.\n  \n\nStack: Quarto (QMD, Markdown), YAML, HTML, CSS, PDF output, video editing for guides"
-  },
-  {
-    "objectID": "projects/cinema-model.html",
-    "href": "projects/cinema-model.html",
-    "title": "Financial Analysis: From Scanned Statements to a Clear Case",
-    "section": "",
-    "text": "Advisory engagement"
-  },
-  {
-    "objectID": "projects/cinema-model.html#the-problem",
-    "href": "projects/cinema-model.html#the-problem",
-    "title": "Financial Analysis: From Scanned Statements to a Clear Case",
-    "section": "The problem",
-    "text": "The problem\nI advised a small operator in the cinema business that wanted to grow. The numbers behind the decision came as hard copy: scanned financial statements, black and white report pages of turnover, EBITDA, EBIT and earnings, often transcribed by hand. The figures existed, but they were slow to work with and impossible to interrogate. Before anyone could talk about growth, the business needed a financial analysis it could actually trust.\n\n  BeforeBefore · the income statement and balance sheet as scanned report pages\n  AfterAfter · one structured model, from clean statements to clear forecasts"
-  },
-  {
-    "objectID": "projects/cinema-model.html#from-scanned-statements-to-a-clear-model",
-    "href": "projects/cinema-model.html#from-scanned-statements-to-a-clear-model",
-    "title": "Financial Analysis: From Scanned Statements to a Clear Case",
-    "section": "From scanned statements to a clear model",
-    "text": "From scanned statements to a clear model\n\n  ★The rebuild\n  A financial analysis built from the ground up\n  I digitised the statements into one structured dataset and rebuilt the full picture: the income statement cascading from revenue down to net earnings, and an economic balance sheet tying invested capital to its sources. With every year on the same basis, I could read profitability, working capital and debt capacity cleanly, which is what turned a stack of scanned pages into a model the owner and the banks could both follow."
-  },
-  {
-    "objectID": "projects/cinema-model.html#the-valuation-work",
-    "href": "projects/cinema-model.html#the-valuation-work",
-    "title": "Financial Analysis: From Scanned Statements to a Clear Case",
-    "section": "The valuation work",
-    "text": "The valuation work\nOn the clean base I ran a discounted cash flow alongside a comparables view. The combination did two things. It put a defensible value on the business rather than a single guessed number, and it showed where the value could actually come from. Modelling the operator as a connected set, where two more sites are brought in and the obvious inefficiencies are fixed, the analysis pointed to expected cash flow and earnings rising by more than 120 thousand above the original standalone case.\n\nThat gave the owner something concrete to take to the table. Instead of a flat one million as a starting point, the work justified a higher, evidence-backed value, which in turn supported more bank financing and made the expansion possible: the two additional sites were acquired and folded into one connected operation."
-  },
-  {
-    "objectID": "projects/cinema-model.html#why-it-worked",
-    "href": "projects/cinema-model.html#why-it-worked",
-    "title": "Financial Analysis: From Scanned Statements to a Clear Case",
-    "section": "Why it worked",
-    "text": "Why it worked\nThe point was never a clever model for its own sake. It was that a real decision, how much the business was worth and how far it could stretch, finally rested on numbers everyone could see: the same statements, the same assumptions, and a scenario range that made both the upside and the risk explicit. There is a good deal more to the story that I cannot share, but the shape of it is simple: clear financial analysis turned a vague figure into a fundable plan.\n\n  WHAT CHANGED\n  Scanned statements and hand transcription became one structured financial model: a full income statement to net earnings, an economic balance sheet, and a DCF and comparables view that justified a higher value and a fundable expansion."
-  },
-  {
-    "objectID": "projects/cinema-model.html#before-and-after",
-    "href": "projects/cinema-model.html#before-and-after",
-    "title": "Financial Analysis: From Scanned Statements to a Clear Case",
-    "section": "Before and after",
-    "text": "Before and after\n\n  AfterOne structured financial analysis: clean statements, a DCF and comparables valuation, and a scenario range showing more than 120 thousand of additional cash flow from a connected, more efficient operation.My touch: rebuilding the whole financial picture from scanned paper first, so the growth case rested on numbers the owner and the banks could both trust.\n  BeforeFinancial statements as scanned black and white pages and hand transcriptions, with turnover, EBITDA and earnings that were slow to work with and impossible to interrogate.\n  \n\nStack: Excel, financial statement analysis, DCF valuation, comparables, scenario analysis, data digitisation"
-  },
-  {
-    "objectID": "about.html",
-    "href": "about.html",
-    "title": "About me",
-    "section": "",
-    "text": "I’m Riccardo. I studied finance at Tor Vergata in Rome, did a stint at ING in Milan, a summer at Baird in New York, and some advisory work between Palermo and Milan. Most recently I spent a year on financial management and budgetary reporting at an EU agency in Amsterdam.\nWhat I actually do is narrower than any of that sounds. Behind almost every number an organisation reports there is a person exporting a file and filtering it by hand. I find those people, work out what they are really doing, and build the thing that does it for them. Then I write it all down, because a tool nobody can run after I leave is not a tool, it is a liability with a nice icon."
-  },
-  {
-    "objectID": "about.html#three-things-i-believe-about-this-work",
-    "href": "about.html#three-things-i-believe-about-this-work",
-    "title": "About me",
-    "section": "Three things I believe about this work",
-    "text": "Three things I believe about this work\n\n  \n    Agree the definitions first\n    The model is the easy part. Getting two departments to accept one definition of a field is the\n      part that decides whether the thing survives contact with a real month end.\n  \n    Make the right action the easy one\n    A tool is worth exactly what it gets used. That usually means fewer options rather than more,\n      and making the wrong move hard to do by accident.\n  \n    Write it down or it does not exist\n    Everything ships with rendered documentation and a guide. Partly for the team. Mostly because\n      I will forget how it works within about six weeks."
-  },
-  {
-    "objectID": "about.html#what-i-actually-use",
-    "href": "about.html#what-i-actually-use",
-    "title": "About me",
-    "section": "What I actually use",
-    "text": "What I actually use\n\n  PythonSQLPower BI & DAXSAP Datasphere\n  DatabricksVBAStataQuarto\n\nI have also touched Azure, R, Matlab, LaTeX and Power Query at various points."
-  },
-  {
-    "objectID": "about.html#the-path-so-far",
-    "href": "about.html#the-path-so-far",
-    "title": "About me",
-    "section": "The path so far",
-    "text": "The path so far\n\n  2025 to 2026\n    Financial management & budgetary reporting\n    European Union agency, Amsterdam\n  2025\n    Financial analyst & business advisor\n    Advisory firm, Palermo and Milan\n  2024\n    Investment banking analyst\n    Baird, New York City\n  2024\n    MSc Finance and Banking\n    Tor Vergata, Rome, plus the ARPM quant programme in New York\n  2022 to 2023\n    Financial & data analyst\n    ING, Milan"
-  },
-  {
-    "objectID": "about.html#my-competitive-record",
-    "href": "about.html#my-competitive-record",
-    "title": "About me",
-    "section": "My competitive record",
-    "text": "My competitive record\nSince you clicked: I was the rank one builder in the world La Canea, entered into the Grepolis Hall of Fame. It is a browser strategy game from 2011. I know that is a genuinely ridiculous thing to still be pleased about this many years later.\nHowever, I am pleased about it ANYWAYS.\nI also play BTDB2, a monkey game about popping balloons, well enough to have taken a World Champion title and played the World Masters Tournament. In a world of admittedly modest size: just twenty-four players.\nNeither of these is useful in any way, shape or form. Both come from the same instinct: hone the thing until it is as good as I can get it, grind slowly up, and reach the peak.\n\n  \n    \n    The entry itself. Hover it if you want the colour back.\n  \n  \n    \n    Otherwise: long evening runs, crime novels, and museums. Most weekends look\n      roughly like this.\n  \n\n\n  …you are still here?\n  Alright. Here are my contacts.\n  \n    \n      \n      Emailriccardocammarata00@gmail.com\n    \n      \n      LinkedInin/riccardo-cammarata-00s\n    \n      \n      GitHubgithub.com/Ris8-it\n  \n\n  \n    Still nothing else down here. Well, almost nothing.\n    \n      hover me"
-  },
-  {
-    "objectID": "index.html",
-    "href": "index.html",
-    "title": "Riccardo Cammarata",
-    "section": "",
-    "text": "I work with messybuild tidy\n        financial reports.\n        \n          \n            \n              \n              \n            \n            \n            \n            \n            \n            \n            \n              \n              \n            \n            \n          \n        \n        …but that is not all I do.\n      \n\n      Every day I'm trying to be a better financial engineer. Mostly that means\n        finding the report someone still builds by hand every Monday, and making it stop needing them.\n\n      So far it's been mostly good problems, and fixing bugs that I\n        totally did not write.\n        git blame, unhelpfully, disagrees.\n\n      \n        \n          Currently living in:\n          Amsterdam\n      \n\n      \n        \n          1/5\n            Python\n            pandas, the parsers, and the deeply boring glue between them\n          2/5\n            SQL\n            models, star schemas, and a few joins I would write differently now\n          3/5\n            Power BI\n            DAX, and then explaining DAX to people who did not ask\n          4/5\n            SAP Datasphere\n            where the data actually lives, for better or worse\n          \n            \n              5/5\n              Attention to detail\n              I try my best to create things that are useful and professional.\n            \n          \n        \n        \n          check my skill cards!\n          \n        \n      \n    \n\n    \n      \n        \n        \n      \n      \n      \n    \n  \n\n  \n    \n      \n        —eye for details\n        \n      \n      \n        —knowledge and skill\n        \n      \n    \n\n    \n      \n        \n        \n        \n        \n        \n        \n      \n      \n        \n        \n        \n        \n        \n        \n      \n    \n\n    \n      \n        \n        \n        \n        \n      \n      0%\n      EFFORT, on all builds, always\n      yes, the maths is wrong.\n      * roundingrounded generously, in my own favour\n      hover to run the numbers\n    \n  \n\n\n\n  What I've been working ongrab the handle\n\n  \n    \n      \n      \n      \n      \n      beforeafter\n      ⇄\n    \n    \n      Revenue & expenditure reporting\n      There were twenty-odd of these. Each one got pulled out of SAP by hand and then filtered inside\n        somebody's own workbook, so Finance had one number and Procurement had a different one, and you'd\n        usually find that out halfway through a meeting. It's one governed model now. It refreshes\n        overnight and nobody exports anything.\n      20 reports → 1 model. Read it →\n    \n  \n\n  \n    \n      \n        \n        \n        \n      \n      Submission inbox\n        A macro somebody wrote in 2014 and then left. It handled 500 submissions a week, mostly.\n          Every so often one just didn't arrive and we would find out a month later.\n        2014 macro → something readable\n    \n    \n      \n        \n        \n        \n      \n      Invoice reconciliation\n        Five extracts that someone sat and matched by eye once a month. It took most of a day and\n          still missed things, which is what happens when you ask a person to be a computer.\n        5 extracts → 1 click\n    \n    \n      \n        \n        \n        \n      \n      Documentation that stays true\n        Word files with broken links and nobody's name on them. If a thing only runs while I am\n          around, I have not built a solution, I have built a hostage situation.\n        stale docs → rendered from source\n    \n    \n      \n        \n        \n        \n      \n      Did crypto regulation move the market?\n        A Fama and French model with a regulation dummy, run across the top five cryptoassets.\n          The EU answer and the US answer turned out to be very different.\n        my thesis, in one chart\n    \n    \n      \n        \n        \n        \n      \n      From scanned paper to a valuation\n        Somebody handed me a stack of scanned statements and asked what the business was worth.\n          I built the whole model from the paper up.\n        paper → a case for funding\n    \n    \n      \n        \n        \n        \n      \n      Everything else\n        The full list, including the thing that is still half built and not ready to be looked at.\n        all projects →\n    \n  \n\n\n\n  \n    \n      one last thing\n      There is a person attached to all this\n      He runs in the evenings, reads crime novels, and holds a competitive record he will\n        absolutely bring up unprompted.\n      \n        \n          \n          Emailriccardocammarata00@gmail.com\n        \n          \n          LinkedInin/riccardo-cammarata-00s\n        \n          \n          GitHubgithub.com/Ris8-it\n      \n    \n\n    \n      Find out more→"
+    "text": "Before and after\n\n  AfterA background Python tool with 57 regex patterns, a clean CSV archive of 120,000 emails, and a live dashboard that needs no manual refresh.My touch: I built the parser around the messiest titles first instead of the clean ones, so it holds up against what people actually send.\n  BeforeAn old VBA macro from 2014 that crawled through Outlook at one email per second, ran once a week, froze the machine, and got half the fields wrong.\n  \n\nStack: Python (GUI, 57 regex patterns), CSV, SharePoint, Power BI semantic model, DAX, Quarto documentation"
   },
   {
     "objectID": "projects/crypto-regulation.html",
@@ -259,94 +210,192 @@
     "text": "Before and after\n\n  AfterOne tidy panel, one factor model, one binary switch. The question becomes a coefficient you can test, argue with, and be wrong about in public.My touch: I built it so the data could prove me wrong, and for the United States it did exactly that. That result stayed in.\n  BeforeA debate settled by whoever spoke last. Everyone had a view on whether regulation helped or hurt crypto, and nobody had a number attached to it.\n  \n\nStack: Refinitiv Eikon, Datastream, Python, Fama-French factor model, regulation dummy, scenario simulation"
   },
   {
-    "objectID": "projects/email-pipeline.html",
-    "href": "projects/email-pipeline.html",
-    "title": "Email Pipeline & Submission Dashboard",
+    "objectID": "index.html",
+    "href": "index.html",
+    "title": "Riccardo Cammarata",
+    "section": "",
+    "text": "I work with messybuild tidy\n        financial reports.\n        \n          \n            \n              \n              \n            \n            \n            \n            \n            \n            \n            \n              \n              \n            \n            \n          \n        \n        …but that is not all I do.\n      \n\n      Every day I'm trying to be a better financial engineer. Mostly that means\n        finding the report someone still builds by hand every Monday, and making it stop needing them.\n\n      So far it's been mostly good problems, and fixing bugs that I\n        totally did not write.\n        git blame, unhelpfully, disagrees.\n\n      \n        \n          Currently living in:\n          Mechelen\n      \n\n      \n        \n          1/5\n            Python\n            pandas, the parsers, and the deeply boring glue between them\n          2/5\n            SQL\n            models, star schemas, and a few joins I would write differently now\n          3/5\n            Power BI\n            DAX, and then explaining DAX to people who did not ask\n          4/5\n            SAP Datasphere\n            where the data actually lives, for better or worse\n          \n            \n              5/5\n              Attention to detail\n              I try my best to create things that are useful and professional.\n            \n          \n        \n        \n          check my skill cards!\n          \n        \n      \n    \n\n    \n      \n        \n        \n      \n      \n      \n    \n  \n\n  \n    \n      \n        —eye for details\n        \n      \n      \n        —knowledge and skill\n        \n      \n    \n\n    \n      \n        \n        \n        \n        \n        \n        \n      \n      \n        \n        \n        \n        \n        \n        \n      \n    \n\n    \n      \n        \n        \n        \n        \n      \n      0%\n      EFFORT, on all builds, always\n      yes, the maths is wrong.\n      * roundingrounded generously, in my own favour\n      hover to run the numbers\n    \n  \n\n\n\n  What I've been working ongrab the handle\n\n  \n    \n      \n      \n      \n      \n      beforeafter\n      ⇄\n    \n    \n      Revenue & expenditure reporting\n      There were twenty-odd of these. Each one got pulled out of SAP by hand and then filtered inside\n        somebody's own workbook, so Finance had one number and Procurement had a different one, and you'd\n        usually find that out halfway through a meeting. It's one governed model now. It refreshes\n        overnight and nobody exports anything.\n      20 reports → 1 model. Read it →\n    \n  \n\n  \n    \n      \n        \n        \n        \n      \n      200,000 invoices, each one proven\n        A copy of an old Access database per country, one invoice every few seconds, and nobody sure\n          what had actually arrived. One Python and SQL engine now, and nothing counts as done until\n          the receiving system's own export says so.\n        4 countries, 5 weeks\n    \n    \n      \n        \n        \n        \n      \n      Submission inbox\n        A macro somebody wrote in 2014 and then left. It handled 500 submissions a week, mostly.\n          Every so often one just didn't arrive and we would find out a month later.\n        2014 macro → something readable\n    \n    \n      \n        \n        \n        \n      \n      Invoice reconciliation\n        Five extracts that someone sat and matched by eye once a month. It took most of a day and\n          still missed things, which is what happens when you ask a person to be a computer.\n        5 extracts → 1 click\n    \n    \n      \n        \n        \n        \n      \n      Documentation that stays true\n        Word files with broken links and nobody's name on them. If a thing only runs while I am\n          around, I have not built a solution, I have built a hostage situation.\n        stale docs → rendered from source\n    \n    \n      \n        \n        \n        \n      \n      Did crypto regulation move the market?\n        A Fama and French model with a regulation dummy, run across the top five cryptoassets.\n          The EU answer and the US answer turned out to be very different.\n        my thesis, in one chart\n    \n    \n      \n        \n        \n        \n      \n      Everything else\n        The full list, including the thing that is still half built and not ready to be looked at.\n        all projects →\n    \n  \n\n\n\n  \n    \n      one last thing\n      There is a person attached to all this\n      He runs in the evenings, reads crime novels, and holds a competitive record he will\n        absolutely bring up unprompted.\n      \n        \n          \n          Emailriccardocammarata00@gmail.com\n        \n          \n          LinkedInin/riccardo-cammarata-00s\n        \n          \n          GitHubgithub.com/Ris8-it\n      \n    \n\n    \n      Find out more→"
+  },
+  {
+    "objectID": "about.html",
+    "href": "about.html",
+    "title": "About me",
+    "section": "",
+    "text": "I’m Riccardo. I studied finance at Tor Vergata in Rome, did a stint at ING in Milan, a summer at Baird in New York, and some advisory work between Palermo and Milan. Then a year on financial management and budgetary reporting at an EU agency in Amsterdam. Since November 2026 I am a finance data analyst on the financial systems team of a global distributor in Belgium, where I built the engine that delivers and reconciles its Asia Pacific invoices, and look after the tax and close reporting around it.\nWhat I actually do is narrower than any of that sounds. Behind almost every number an organisation reports there is a person exporting a file and filtering it by hand. I find those people, work out what they are really doing, and build the thing that does it for them. Then I write it all down, because a tool nobody can run after I leave is not a tool, it is a liability with a nice icon."
+  },
+  {
+    "objectID": "about.html#three-things-i-believe-about-this-work",
+    "href": "about.html#three-things-i-believe-about-this-work",
+    "title": "About me",
+    "section": "Three things I believe about this work",
+    "text": "Three things I believe about this work\n\n  \n    Agree the definitions first\n    The model is the easy part. Getting two departments to accept one definition of a field is the\n      part that decides whether the thing survives contact with a real month end.\n  \n    Make the right action the easy one\n    A tool is worth exactly what it gets used. That usually means fewer options rather than more,\n      and making the wrong move hard to do by accident.\n  \n    Write it down or it does not exist\n    Everything ships with rendered documentation and a guide. Partly for the team. Mostly because\n      I will forget how it works within about six weeks."
+  },
+  {
+    "objectID": "about.html#what-i-actually-use",
+    "href": "about.html#what-i-actually-use",
+    "title": "About me",
+    "section": "What I actually use",
+    "text": "What I actually use\n\n  PythonSQLPower BI & DAXSAP Datasphere\n  DatabricksGitVBAStataQuarto\n\nI have also touched Azure, R, Matlab, LaTeX and Power Query at various points."
+  },
+  {
+    "objectID": "about.html#the-path-so-far",
+    "href": "about.html#the-path-so-far",
+    "title": "About me",
+    "section": "The path so far",
+    "text": "The path so far\n\n  2026 to now\n    Finance data analyst, financial systems\n    Global distributor, Mechelen, Belgium\n  2025 to 2026\n    Financial management & budgetary reporting\n    European Union agency, Amsterdam\n  2025\n    Financial analyst & business advisor\n    Advisory firm, Palermo and Milan\n  2024\n    Investment banking analyst\n    Baird, New York City\n  2024\n    MSc Finance and Banking\n    Tor Vergata, Rome, plus the ARPM quant programme in New York\n  2022 to 2023\n    Financial & data analyst\n    ING, Milan"
+  },
+  {
+    "objectID": "about.html#my-competitive-record",
+    "href": "about.html#my-competitive-record",
+    "title": "About me",
+    "section": "My competitive record",
+    "text": "My competitive record\nSince you clicked: I was the rank one builder in the world La Canea, entered into the Grepolis Hall of Fame. It is a browser strategy game from 2011. I know that is a genuinely ridiculous thing to still be pleased about this many years later.\nHowever, I am pleased about it ANYWAYS.\nI also play BTDB2, a monkey game about popping balloons, well enough to have taken a World Champion title and played the World Masters Tournament. In a world of admittedly modest size: just twenty-four players.\nNeither of these is useful in any way, shape or form. Both come from the same instinct: hone the thing until it is as good as I can get it, grind slowly up, and reach the peak.\n\n  \n    \n    The entry itself. Hover it if you want the colour back.\n  \n  \n    \n    Otherwise: long evening runs, crime novels, and museums. Most weekends look\n      roughly like this.\n  \n\n\n  …you are still here?\n  Alright. Here are my contacts.\n  \n    \n      \n      Emailriccardocammarata00@gmail.com\n    \n      \n      LinkedInin/riccardo-cammarata-00s\n    \n      \n      GitHubgithub.com/Ris8-it\n  \n\n  \n    Still nothing else down here. Well, almost nothing.\n    \n      hover me"
+  },
+  {
+    "objectID": "projects/cinema-model.html",
+    "href": "projects/cinema-model.html",
+    "title": "Financial Analysis: From Scanned Statements to a Clear Case",
+    "section": "",
+    "text": "Advisory engagement"
+  },
+  {
+    "objectID": "projects/cinema-model.html#the-problem",
+    "href": "projects/cinema-model.html#the-problem",
+    "title": "Financial Analysis: From Scanned Statements to a Clear Case",
+    "section": "The problem",
+    "text": "The problem\nI advised a small operator in the cinema business that wanted to grow. The numbers behind the decision came as hard copy: scanned financial statements, black and white report pages of turnover, EBITDA, EBIT and earnings, often transcribed by hand. The figures existed, but they were slow to work with and impossible to interrogate. Before anyone could talk about growth, the business needed a financial analysis it could actually trust.\n\n  BeforeBefore · the income statement and balance sheet as scanned report pages\n  AfterAfter · one structured model, from clean statements to clear forecasts"
+  },
+  {
+    "objectID": "projects/cinema-model.html#from-scanned-statements-to-a-clear-model",
+    "href": "projects/cinema-model.html#from-scanned-statements-to-a-clear-model",
+    "title": "Financial Analysis: From Scanned Statements to a Clear Case",
+    "section": "From scanned statements to a clear model",
+    "text": "From scanned statements to a clear model\n\n  ★The rebuild\n  A financial analysis built from the ground up\n  I digitised the statements into one structured dataset and rebuilt the full picture: the income statement cascading from revenue down to net earnings, and an economic balance sheet tying invested capital to its sources. With every year on the same basis, I could read profitability, working capital and debt capacity cleanly, which is what turned a stack of scanned pages into a model the owner and the banks could both follow."
+  },
+  {
+    "objectID": "projects/cinema-model.html#the-valuation-work",
+    "href": "projects/cinema-model.html#the-valuation-work",
+    "title": "Financial Analysis: From Scanned Statements to a Clear Case",
+    "section": "The valuation work",
+    "text": "The valuation work\nOn the clean base I ran a discounted cash flow alongside a comparables view. The combination did two things. It put a defensible value on the business rather than a single guessed number, and it showed where the value could actually come from. Modelling the operator as a connected set, where two more sites are brought in and the obvious inefficiencies are fixed, the analysis pointed to expected cash flow and earnings rising by more than 120 thousand above the original standalone case.\n\nThat gave the owner something concrete to take to the table. Instead of a flat one million as a starting point, the work justified a higher, evidence-backed value, which in turn supported more bank financing and made the expansion possible: the two additional sites were acquired and folded into one connected operation."
+  },
+  {
+    "objectID": "projects/cinema-model.html#why-it-worked",
+    "href": "projects/cinema-model.html#why-it-worked",
+    "title": "Financial Analysis: From Scanned Statements to a Clear Case",
+    "section": "Why it worked",
+    "text": "Why it worked\nThe point was never a clever model for its own sake. It was that a real decision, how much the business was worth and how far it could stretch, finally rested on numbers everyone could see: the same statements, the same assumptions, and a scenario range that made both the upside and the risk explicit. There is a good deal more to the story that I cannot share, but the shape of it is simple: clear financial analysis turned a vague figure into a fundable plan.\n\n  WHAT CHANGED\n  Scanned statements and hand transcription became one structured financial model: a full income statement to net earnings, an economic balance sheet, and a DCF and comparables view that justified a higher value and a fundable expansion."
+  },
+  {
+    "objectID": "projects/cinema-model.html#before-and-after",
+    "href": "projects/cinema-model.html#before-and-after",
+    "title": "Financial Analysis: From Scanned Statements to a Clear Case",
+    "section": "Before and after",
+    "text": "Before and after\n\n  AfterOne structured financial analysis: clean statements, a DCF and comparables valuation, and a scenario range showing more than 120 thousand of additional cash flow from a connected, more efficient operation.My touch: rebuilding the whole financial picture from scanned paper first, so the growth case rested on numbers the owner and the banks could both trust.\n  BeforeFinancial statements as scanned black and white pages and hand transcriptions, with turnover, EBITDA and earnings that were slow to work with and impossible to interrogate.\n  \n\nStack: Excel, financial statement analysis, DCF valuation, comparables, scenario analysis, data digitisation"
+  },
+  {
+    "objectID": "projects/docs-system.html",
+    "href": "projects/docs-system.html",
+    "title": "Living Documentation System",
     "section": "",
     "text": "Live"
   },
   {
-    "objectID": "projects/email-pipeline.html#the-problem",
-    "href": "projects/email-pipeline.html#the-problem",
-    "title": "Email Pipeline & Submission Dashboard",
+    "objectID": "projects/docs-system.html#the-problem",
+    "href": "projects/docs-system.html#the-problem",
+    "title": "Living Documentation System",
     "section": "The problem",
-    "text": "The problem\nWeekly submission statistics depended on a VBA macro built in 2014 that downloaded one email per second, ran once a week, and locked the computer while it worked. Parsing email titles into fields produced wrong and missing values, so every run was followed by manual edits. The volume: around 500 submissions per week, on top of an archive of roughly 120,000 emails.\n\n  BeforeBefore · the weekly statistics in a fragile Excel file\n  AfterAfter · the live submission dashboard"
+    "text": "The problem\nTeam documentation lived in Word files stuffed with pasted screenshots and links that broke over time. Versions drifted apart from one team to the next, nobody tracked the changes, and every update meant fixing the same things by hand all through the document, with fonts that did not match, logos that were too big, and highlights in every colour.\n\n  BeforeBefore · yes, there really was documentation like this, with several versions, notes scribbled down the right margin, and a name like v6_Final2\n  AfterAfter · one rendered, templated document, here a dashboard user guide"
   },
   {
-    "objectID": "projects/email-pipeline.html#the-new-script",
-    "href": "projects/email-pipeline.html#the-new-script",
-    "title": "Email Pipeline & Submission Dashboard",
-    "section": "The new script",
-    "text": "The new script\n\n  ★The core of the rebuild\n  A Python tool that does in 30 seconds what used to take an hour\n  A small application with a GUI: pick the Outlook folder, pick the mode, run. It finds the right emails, puts every date into the same format, and runs 57 regex patterns to pull clean fields out of titles that are never written the same way twice. The patterns run from the most specific to the most general, so the messy cases get caught first.\n\nHere is the heart of the parser, the ordered pattern list that replaced years of manual correction:\n\n  Part of the 57-pattern parser, ordered most specific first\n  The GUI: pick a folder, pick a mode, run\n\nThe script can run automatically on computer start or manually for double checks, so the data is daily by default instead of weekly by ritual. It writes a clean CSV rather than Excel, which handles the 120,000-email archive without strain."
+    "objectID": "projects/docs-system.html#what-i-built",
+    "href": "projects/docs-system.html#what-i-built",
+    "title": "Living Documentation System",
+    "section": "What I built",
+    "text": "What I built\n\n  ★One template, every document\n  A documentation system built on Quarto and Markdown\n  Documents are written in Markdown inside a shared QMD template, with a single YAML header controlling everything: the title banner, the table of contents, syntax highlighting, and output to both HTML and PDF from the same source. One style.css carries the house colours, so every output looks identical regardless of who wrote it.\n\nThe result is interactive rather than static: a live table of contents, collapsable callout boxes, cross references between documents, and images and graphs that update with the underlying data instead of being pasted in. Links stay alive because they are part of the build, not copied by hand."
   },
   {
-    "objectID": "projects/email-pipeline.html#behind-the-scenes",
-    "href": "projects/email-pipeline.html#behind-the-scenes",
-    "title": "Email Pipeline & Submission Dashboard",
-    "section": "Behind the scenes",
-    "text": "Behind the scenes\nA look at how the parser actually works. These snippets are simplified and anonymised, but the logic is the real thing.\n\n  email_master_downloader.py\n  \n    Ordered patterns\n    Date normalisation\n    Deduplication\n  \n  \n    \n      # Patterns run most specific first, so the messy\n# real titles are caught before the generic ones.\npatterns = [\n    re.compile(r'(\\d{4})\\s*-\\s*REF\\s+(\\d{1,4}/?\\d{0,4})', re.I),\n    re.compile(r'(\\d{4})\\s+REF\\s+(\\d{1,4}/?\\d{0,4})', re.I),\n    re.compile(r'-\\s*(\\d{4})\\s*-\\s*REF\\s+(\\d{1,4})', re.I),\n    re.compile(r'REF\\s+(\\d{1,4}/?\\d{0,4})', re.I),\n]\nfor rx in patterns:\n    m = rx.search(title)\n    if m:\n        return normalise(m.groups())\n      Why orderedPeople never write a subject line the same way twice. Sorting the patterns from most to least specific means a clean match wins before a loose one can grab the wrong fragment. Fifty-seven patterns cover the long tail without a single manual correction.\n    \n    \n      # Every date format people use, into one.\ndef normalise_date(raw):\n    for fmt in (\"%d/%m/%Y\", \"%d-%m-%Y\",\n                \"%d %b %Y\", \"%d.%m.%y\"):\n        try:\n            return datetime.strptime(raw, fmt)\n        except ValueError:\n            continue\n    return flag_for_review(raw)\n      No silent failuresA date that matches nothing is not dropped or guessed. It is flagged and surfaced in the dashboard, so the few genuine edge cases get a human glance instead of quietly corrupting a weekly total.\n    \n    \n      # Append only what is genuinely new.\nkey = [\"ref\", \"date\", \"type\"]\nmerged = pd.concat([master, incoming])\nmerged = merged.drop_duplicates(\n    subset=key, keep=\"last\")\nadded = len(merged) - len(master)\nlog(f\"appended {added} new rows\")\n      Idempotent runsRun it once or ten times, the archive stays correct. Deduplication on a composite key means a re-run never doubles a week, which is what made it safe to schedule on startup."
+    "objectID": "projects/docs-system.html#from-data-to-a-referenced-graph",
+    "href": "projects/docs-system.html#from-data-to-a-referenced-graph",
+    "title": "Living Documentation System",
+    "section": "From data to a referenced graph",
+    "text": "From data to a referenced graph\nThe other half of the system is how graphs get made. Instead of pasting a screenshot that goes stale, a chart is produced by a small data script and rendered into the document at build time. The same output can then be referenced and previewed from any other document, so one corrected number updates everywhere it appears.\n\n  BeforeBefore · a chart pasted in by hand, frozen the moment it was copied\n  AfterAfter · a scripted pipeline from source data to a rendered, reusable graph\n\nThe flow is end to end: source queries land in a downloads folder, a processor turns them into clean tables, those feed a shared dataset, and the chart is rendered straight into the page. Because the graph is generated rather than pasted, it carries the same styling everywhere and can be previewed and reused across documents without a single manual export."
   },
   {
-    "objectID": "projects/email-pipeline.html#the-power-bi-rebuild",
-    "href": "projects/email-pipeline.html#the-power-bi-rebuild",
-    "title": "Email Pipeline & Submission Dashboard",
-    "section": "The Power BI rebuild",
-    "text": "The Power BI rebuild\nThe clean CSV feeds a rebuilt Power BI model, not a pile of pivot tables. The new structure uses organised folders and subfolders, dynamic measures written as DAX rather than copied cells, and a clean, deduplicated data model connected through SharePoint. It is a proper star schema: a central fact table of emails joined to dimension tables for date and category, so the dynamic graphs adapt to the latest weeks on their own.\n\n  Measures in organised folders, not scattered\n  Named measure groups and conformed tables\n  Star schema: fact table joined to dimensions"
+    "objectID": "projects/docs-system.html#why-it-matters",
+    "href": "projects/docs-system.html#why-it-matters",
+    "title": "Living Documentation System",
+    "section": "Why it matters",
+    "text": "Why it matters\nThis is the quiet backbone of everything else here. Every tool I ship comes documented in this format, so it survives me being on holiday. The same YAML produces a clean web page for quick reference and a PDF for formal sign-off, from one file, with no reformatting.\n\n  BeforeBefore · another page from the old documentation, with its own formatting drift\n  AfterAfter · another page from the same system, rendered with TOC, callouts and styled code"
   },
   {
-    "objectID": "projects/email-pipeline.html#outcome",
-    "href": "projects/email-pipeline.html#outcome",
-    "title": "Email Pipeline & Submission Dashboard",
+    "objectID": "projects/docs-system.html#outcome",
+    "href": "projects/docs-system.html#outcome",
+    "title": "Living Documentation System",
     "section": "Outcome",
-    "text": "Outcome\nAround 5 hours saved every week, plus the manual checks and corrections that no longer exist. The team now has consistent, clean data since 2019 and a dashboard that is always current. All documentation lives in QMD files rendered to HTML.\n\n  BeforeBefore · data highlighted and patched by hand\n  AfterAfter · a page from the live dashboard"
+    "text": "Outcome\nInterconnected, linkable documents that can be reproduced in the same format every time. Managers get consistent reporting; the team gets documentation that is actually current. Video guides complement the written docs for onboarding."
   },
   {
-    "objectID": "projects/email-pipeline.html#before-and-after",
-    "href": "projects/email-pipeline.html#before-and-after",
-    "title": "Email Pipeline & Submission Dashboard",
+    "objectID": "projects/docs-system.html#before-and-after",
+    "href": "projects/docs-system.html#before-and-after",
+    "title": "Living Documentation System",
     "section": "Before and after",
-    "text": "Before and after\n\n  AfterA background Python tool with 57 regex patterns, a clean CSV archive of 120,000 emails, and a live dashboard that needs no manual refresh.My touch: I built the parser around the messiest titles first instead of the clean ones, so it holds up against what people actually send.\n  BeforeAn old VBA macro from 2014 that crawled through Outlook at one email per second, ran once a week, froze the machine, and got half the fields wrong.\n  \n\nStack: Python (GUI, 57 regex patterns), CSV, SharePoint, Power BI semantic model, DAX, Quarto documentation"
+    "text": "Before and after\n\n  AfterOne QMD template and one stylesheet rendering to interconnected HTML and PDF, with a live table of contents and cross references that never rot.My touch: one YAML header produces both the web page and the formal PDF, so there is never a second copy to keep in sync.\n  BeforeWord documents stuffed with pasted screenshots and links that broke over time, with versions quietly drifting apart from one team to the next.\n  \n\nStack: Quarto (QMD, Markdown), YAML, HTML, CSS, PDF output, video editing for guides"
   },
   {
-    "objectID": "projects/invoice-checker.html",
-    "href": "projects/invoice-checker.html",
-    "title": "Invoice Reconciliation & Dashboard",
+    "objectID": "projects/index.html",
+    "href": "projects/index.html",
+    "title": "Projects",
     "section": "",
-    "text": "Live and active"
+    "text": "These are the seven projects I have finished and am happy to put my name to. Most of them started as somebody’s Monday morning job, and I enjoyed every one of them: working out what the report was really for, sitting with the people who had to use it, and getting to the point where the thing runs without anybody thinking about it. Each write-up follows the same shape, the problem as it actually was, what I built, and what changed afterwards, with numbers where I have them and the parts that did not work where they are worth reading about.\nThe screenshots are all sanitised, so some of them are blurrier than I would like. Names, logos, file paths and anything identifying comes out before a single one goes online.\n\n  \n    \n      \n      \n      \n    \n    \n      Invoice delivery engine\n      Country-by-country Access databases replaced by one engine. Over 200,000 invoices delivered,\n        each one reconciled against the system that received it before its original was archived.\n      PythonSQLreconciliationGit\n      4 countries, 5 weeks\n    \n  \n\n  \n    \n      \n      \n      \n    \n    \n      Revenue & expenditure pipeline\n      More than twenty reports pulled out of SAP by hand, each filtered inside somebody's own\n        workbook. One governed model now, refreshed overnight.\n      SAP DatasphereSQLPower BIPython\n      20 reports → 1 model\n    \n  \n\n  \n    \n      \n      \n      \n    \n    \n      Submission inbox\n      A VBA macro somebody wrote in 2014 and then left. It handled 500 submissions a week,\n        mostly, and when one went missing we found out a month later.\n      PythonregexOutlookPower BI\n      2014 macro → something readable\n    \n  \n\n  \n    \n      \n      \n      \n    \n    \n      Invoice reconciliation\n      Five extracts matched by eye once a month. It took most of a day and still missed things,\n        which is what happens when you ask a person to be a computer.\n      PythonautomationExcel\n      5 extracts → 1 click\n    \n  \n\n  \n    \n      \n      \n      \n    \n    \n      Documentation that stays true\n      Word files with broken links and nobody's name on them. If a thing only runs while I am\n        around, I have not built a solution, I have built a hostage situation.\n      QuartoMarkdownHTMLCSS\n      stale docs → rendered from source\n    \n  \n\n  \n    \n      \n      \n      \n    \n    \n      Did crypto regulation move the market?\n      A Fama and French model with a regulation dummy, run across the top five cryptoassets.\n        The EU answer and the US answer turned out to be very different.\n      econometricsEikonDatastreamFama-French\n      my thesis, in one chart\n    \n  \n\n  \n    \n      \n      \n      \n    \n    \n      From scanned paper to a valuation\n      Somebody handed me a stack of scanned statements and asked what the business was worth.\n        I built the whole model from the paper up.\n      financial analysisvaluationDCFExcel\n      paper → a case for funding\n    \n  \n\n\n\n  In progress\n  \n    A small fleet of agents.\n    Tools I am building to handle the tracking and triage I currently do by hand: prices and\n      statuses, drafting and sorting email, and rebuilding small utilities faster than I would write\n      them myself. It gets written up here once the pieces run together reliably, and not before."
   },
   {
-    "objectID": "projects/invoice-checker.html#the-problem",
-    "href": "projects/invoice-checker.html#the-problem",
-    "title": "Invoice Reconciliation & Dashboard",
+    "objectID": "projects/invoice-pipeline.html",
+    "href": "projects/invoice-pipeline.html",
+    "title": "Invoice Delivery Engine, Proven Invoice by Invoice",
+    "section": "",
+    "text": "Live · runs every day in four countries\nAt a global distributor, Belgium, since November 2026. Everything here is anonymised: no customer names, paths or system details."
+  },
+  {
+    "objectID": "projects/invoice-pipeline.html#the-problem",
+    "href": "projects/invoice-pipeline.html#the-problem",
+    "title": "Invoice Delivery Engine, Proven Invoice by Invoice",
     "section": "The problem",
-    "text": "The problem\nChecking supplier invoices meant combining 5 separate SAP extracts against a reference table in a static shared database, where each person uploaded and downloaded the latest version. Across several teams this turned into chaos: constant reminders, emails back and forth, and no certainty about which file was current. Each cycle covered more than 200 invoices and disputes, some open for years, across many procedure types.\n\n  BeforeBefore · five extracts merged into a shared static file\n  AfterAfter · one validated master file"
+    "text": "The problem\nEvery invoice the company issues in Asia Pacific has to reach a document management system, where customers and the tax team find it. Each country did this with its own copy of an old Access database: hundreds of saved queries, VBA in between, edited by hand whenever a country needed something different. It moved one invoice every 6 to 18 seconds, it ran only when someone started it, and nobody could say which invoices had actually arrived. “Sent” was assumed, not checked.\nOne country had a backlog of about 300,000 files across nine years, some of those years never sent at all. Two more countries had nothing yet.\n\n  BeforeBefore · one hand-made database per country, no proof of delivery\n  AfterAfter · one engine, and nothing counts until the receiving system proves it"
   },
   {
-    "objectID": "projects/invoice-checker.html#the-new-script",
-    "href": "projects/invoice-checker.html#the-new-script",
-    "title": "Invoice Reconciliation & Dashboard",
-    "section": "The new script",
-    "text": "The new script\n\n  ★The tool that ended the email chains\n  Drop five files in a folder, run, get one source of truth\n  A fully automated script packaged as a standalone EXE, so the team runs it without installing Python. It validates the file formats, extracts the data, applies all matching, transformation, checking and deduplication rules, archives the input files with timestamps, writes a run log, and produces a master CSV holding the full archive. On top of that sits an Excel view where each check is marked in its own colour, with a summary table built in, because the people reading it live in Excel.\n\n\n  The standalone EXE: no Python needed\n  Part of the matching and deduplication logic\n  The folder you simply drop the files into"
+    "objectID": "projects/invoice-pipeline.html#what-i-built",
+    "href": "projects/invoice-pipeline.html#what-i-built",
+    "title": "Invoice Delivery Engine, Proven Invoice by Invoice",
+    "section": "What I built",
+    "text": "What I built\n\n  ★One engine instead of a database per country\n  A new country is a settings file, not a new database\n  A Python engine that reads the invoice PDFs, parses their names, matches each one to the ERP with SQL, builds the XML the document system expects and delivers it. Each country is one settings file: its folders, naming rules, languages and ERP views. Every file sits in one state database with exactly one state and, if it was set aside, one reason. A daily scheduled run handles new invoices; the backlog goes in overnight batches of up to 20,000.\n\nThe parts that matter most are the ones that make it safe to leave alone:\n\nNothing is ever sent twice. An XML is marked as being sent before it is copied, and before staging the engine checks the same invoice, language and date across every country’s state. That check caught about 50,000 duplicates already loaded by other systems. A run that stops halfway resumes where it was.\nExceptions get a name, not a shrug. Missing purchase orders, duplicates, voided and re-issued invoices, invoices split across several tax numbers: each has a reason code, its own folder and a line on a review list the country team can act on.\nBad settings are refused. A typo or a placeholder in a country’s file stops the run before it touches anything.\nEvery change goes through Git and 250+ automated tests. I use AI to write code faster; the tests and the reconciliation decide whether it is right."
   },
   {
-    "objectID": "projects/invoice-checker.html#the-data-model",
-    "href": "projects/invoice-checker.html#the-data-model",
-    "title": "Invoice Reconciliation & Dashboard",
-    "section": "The data model",
-    "text": "The data model\nBehind the Excel view sits a clean, deduplicated model: a fact table of invoices and disputes joined to dimension tables for supplier, procedure type and status. The same structured approach that makes the dashboards trustworthy.\n\n  Fact table joined to supplier, procedure and status dimensions"
+    "objectID": "projects/invoice-pipeline.html#the-reconciliation-validating-against-the-source",
+    "href": "projects/invoice-pipeline.html#the-reconciliation-validating-against-the-source",
+    "title": "Invoice Delivery Engine, Proven Invoice by Invoice",
+    "section": "The reconciliation: validating against the source",
+    "text": "The reconciliation: validating against the source\nThis is the part I would show first. Delivering a file is easy; proving it arrived is the job. After each batch, the document system’s operator sends an export of what was loaded. The engine matches every row back to what was sent, by invoice number and PDF size, and sorts each document into one of three outcomes:\n\n\n\n\n\n\n\n\nOutcome\nMeaning\nWhat happens\n\n\n\n\nMatched\nexactly one row in the export, same size\nproven; the original moves to the archive\n\n\nMultiple\nthe invoice appears more than once\nproven, and the extra copies go to the operator to remove\n\n\nNot found\nno row\nstays where it is; nothing moves until it is explained\n\n\n\nOnly proven originals are ever archived. A year counts as done when every one of its batches is proven, not when the last one was sent.\n\n  reconcile (simplified)\n  \n    SQL: what is still unproven\n    Python: the match\n    Country settings\n  \n  \n    \n      -- Per batch and year: how much is proven, how much is not.\nSELECT f.batch,\n       strftime('%Y', f.invoice_date)          AS year,\n       COUNT(*)                                AS sent,\n       SUM(r.outcome IN ('MATCHED', 'MULTIPLE')) AS proven,\n       SUM(r.outcome IS NULL)                 AS waiting\nFROM files f\nLEFT JOIN reconcile r ON r.file_id = f.id\nWHERE f.state = 'BULK_SENT'\nGROUP BY f.batch, year\nORDER BY f.batch, year;\n      One question, answered in SQL\"Is this year finished?\" is a query, not a feeling. The same counts feed the status page, so managers see the number the archive step will act on.\n    \n    \n      # Every export row belongs to one sent document only.\ndef outcome(doc, rows_by_invoice):\n    rows = rows_by_invoice.get(doc.invoice_no, [])\n    same = [r for r in rows if r.size == doc.pdf_size]\n    if not same:\n        return \"NOT_FOUND\", explain(doc, rows)\n    if len(same) &gt; 1:\n        return \"MULTIPLE\", [r.object_id for r in same]\n    return \"MATCHED\", same[0].object_id\n      No silent near-missesA row with the right invoice but the wrong date or size is not counted as proven. explain says why (\"date has day and month swapped\", \"size differs\") so a person can decide.\n    \n    \n      # One country = one file like this.\ncode: XX\nlanguages: [EN, LOCAL]\nnames:\n  invoice:     '^(?P&lt;inv&gt;\\d{2}[A-Z]\\d{6})\\.pdf$'\n  credit_note: '^CN-(?P&lt;inv&gt;\\d+)\\.pdf$'\nerp:\n  view: INVOICE_HEADERS_BY_YEAR\n  missing_po: warn\nprod:\n  originals_stay: true   # the owner's folder: never move\n      Configuration, checkedAdding a country meant writing one of these, a dry run against real folders, and a small first batch checked in the target system. Two countries went live in a week this way."
   },
   {
-    "objectID": "projects/invoice-checker.html#outcome",
-    "href": "projects/invoice-checker.html#outcome",
-    "title": "Invoice Reconciliation & Dashboard",
+    "objectID": "projects/invoice-pipeline.html#an-example-case-one-nights-batch",
+    "href": "projects/invoice-pipeline.html#an-example-case-one-nights-batch",
+    "title": "Invoice Delivery Engine, Proven Invoice by Invoice",
+    "section": "An example case: one night’s batch",
+    "text": "An example case: one night’s batch\n\n  ★20,000 invoices, delivered, proven, archived\n  From the outbox to the archive in a day and a half\n  Evening: the engine packs 20,000 invoices of the backlog into one batch, verifies every PDF and XML against its manifest, and copies it to the bulk folder. Overnight: the document system loads it. Next day: the operator's export arrives, this time without its header line. The engine recognises the server's column layout instead of failing, and the reconciliation comes back with 19,997 matched and 3 invoices loaded twice. Those three go to the operator with their object IDs; the 20,000 originals move to the archive in about 4.7 hours, with 0 failures; the local copies are deleted to free the disk.\n\nThe interesting moment came one step earlier. The archive step once reported “nothing to do” for a proven batch, finishing in under a second. Too fast for 20,000 files: a setting that should only have protected another country’s folders had been read for this one too. The proof was there, the files had not moved, and the summary said so plainly. I split the setting in two, added a test that only the owners’ folders can keep their originals, and the rerun archived all 20,000. A number that looks wrong is the cheapest bug report there is."
+  },
+  {
+    "objectID": "projects/invoice-pipeline.html#reporting",
+    "href": "projects/invoice-pipeline.html#reporting",
+    "title": "Invoice Delivery Engine, Proven Invoice by Invoice",
+    "section": "Reporting",
+    "text": "Reporting\nThe engine publishes its own status. After every daily run it rebuilds a documentation site with a live front page: documents per country and state, batches in flight, what is waiting and why. The tax team checks that page instead of waiting for an update. Behind it sit the quarter and KPI reporting I prepare for my manager: volumes, exceptions closed, how far each country’s history has got."
+  },
+  {
+    "objectID": "projects/invoice-pipeline.html#outcome",
+    "href": "projects/invoice-pipeline.html#outcome",
+    "title": "Invoice Delivery Engine, Proven Invoice by Invoice",
     "section": "Outcome",
-    "text": "Outcome\nOne file everyone can trust, where there used to be five files and an argument. Around 10 hours of weekly work saved, plus the removal of manual checks that regularly produced wrong results. The script processes all extracts simultaneously and writes thousands of rows to the master file in seconds.\n\n  BeforeBefore · the manual reconciliation it replaced\n  AfterAfter · the summary it builds on its own, with a colour for each status"
-  },
-  {
-    "objectID": "projects/invoice-checker.html#before-and-after",
-    "href": "projects/invoice-checker.html#before-and-after",
-    "title": "Invoice Reconciliation & Dashboard",
-    "section": "Before and after",
-    "text": "Before and after\n\n  AfterDrop the files in a folder, run the EXE, get one checked master file where each status has its own colour, with a full log of the run.My touch: I shipped it as an EXE so nobody had to install Python. Adoption was instant because the tool asked nothing of the people using it.\n  BeforeFive SAP extracts merged by hand against a shared static file, passed around by email, with no certainty which version was current.\n  \n\nStack: Python (packaged EXE), data matching and deduplication, CSV master file, Excel reporting layer"
+    "text": "Outcome\n\nFour countries live in five weeks, each running unattended every day.\nOver 250,000 files screened, about 50,000 of them duplicates other systems had already loaded: caught, not resent.\nOver 200,000 invoices delivered and proven one to one in the receiving system, including nine years of one country’s backlog, some never sent before.\nFrom 6 to 18 seconds per invoice to 20,000 in one overnight batch.\n0 invoices sent twice; every set-aside file has a reason and an owner.\n\n\n  AfterOne Python and SQL engine, one settings file per country, a daily run, overnight batches, and a reconciliation that proves every invoice before its original is archived.My touch: the system that receives the data gets the last word. Nothing is \"done\" until its own export says so.\n  BeforeA copy of an Access database per country, one invoice every 6 to 18 seconds, started by hand, with no record of what arrived.\n  \n\nStack: Python, SQL (ERP views over ODBC, SQLite state), XML, YAML settings, Git, pytest (250+ tests), Windows scheduled tasks, Quarto status site"
   }
 ]
