@@ -169,6 +169,17 @@ page-layout: full
           the receiving system's own export says so.</p>
         <span class="chip">4 countries, 5 weeks</span></div>
     </a>
+    <a class="card" href="projects/migration-recon.html">
+      <div class="shot">
+        <span class="lay b"><img src="images/recon-before.png" alt="" draggable="false"></span>
+        <span class="lay a"><img src="images/recon-after.png" alt="" draggable="false"></span>
+        <span class="edge"></span><span class="tag"></span>
+      </div>
+      <div class="body"><h3>Did everything arrive?</h3>
+        <p>Moving to a new SAP system, somebody has to sign that every invoice and balance made it.
+          An open demo on invented data: 18 checks, and every cent of difference has to have a cause.</p>
+        <span class="chip">79 mistakes planted, 79 found</span></div>
+    </a>
     <a class="card" href="projects/email-pipeline.html">
       <div class="shot">
         <span class="lay b"><img src="images/sub-before-1.png" alt="" draggable="false"></span>

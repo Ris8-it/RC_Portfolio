@@ -3,14 +3,14 @@ title: "Projects"
 page-layout: full
 ---
 
-These are the seven projects I have finished and am happy to put my name to. Most of them started
+These are the eight projects I have finished and am happy to put my name to. Most of them started
 as somebody's Monday morning job, and I enjoyed every one of them: working out what the report was
 really for, sitting with the people who had to use it, and getting to the point where the thing runs
 without anybody thinking about it. Each write-up follows the same shape, the problem as it actually
 was, what I built, and what changed afterwards, with numbers where I have them and the parts that
 did not work where they are worth reading about.
 
-The screenshots are all sanitised, so some of them are blurrier than I would like. Names, logos,
+The screenshots from work are all sanitised, so some of them are blurrier than I would like. Names, logos,
 file paths and anything identifying comes out before a single one goes online.
 
 ```{=html}
@@ -27,6 +27,21 @@ file paths and anything identifying comes out before a single one goes online.
         each one reconciled against the system that received it before its original was archived.</p>
       <span class="tech"><i>Python</i><i>SQL</i><i>reconciliation</i><i>Git</i></span>
       <span class="chip">4 countries, 5 weeks</span>
+    </div>
+  </a>
+
+  <a class="card" href="migration-recon.html">
+    <div class="shot">
+      <span class="lay b"><img src="../images/recon-before.png" alt="" draggable="false"></span>
+      <span class="lay a"><img src="../images/recon-after.png" alt="" draggable="false"></span>
+      <span class="edge"></span><span class="tag"></span>
+    </div>
+    <div class="body">
+      <h3>Did everything arrive?</h3>
+      <p>An open demo on invented data. It compares an old SAP system with the new one, record by record,
+        and refuses to say go until every cent of difference has a cause.</p>
+      <span class="tech"><i>SAP S/4HANA</i><i>SQL</i><i>Python</i><i>reconciliation</i></span>
+      <span class="chip">79 mistakes planted, 79 found</span>
     </div>
   </a>
 

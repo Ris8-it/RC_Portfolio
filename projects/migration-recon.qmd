@@ -1,0 +1,128 @@
+---
+title: "Did Everything Arrive? Reconciling an SAP Migration"
+description: "A worked example on synthetic data: 18 SQL checks compare SAP ECC extracts with S/4HANA, and the findings must explain every cent of difference before the answer is go."
+date: 2026-12-23
+categories: [SAP S/4HANA, SQL, Python, Reconciliation]
+image: ../images/recon-before.png
+---
+
+```{=html}
+<span class="status-line dev"><span class="dot"></span>Worked example · synthetic data, open code</span>
+```
+
+*This is not a client project. The company is invented and I planted the mistakes, so anyone can check whether the tool finds them.*
+
+**[Open the report →](https://ris8-it.github.io/sap-migration-recon/)** or [read the code](https://github.com/Ris8-it/sap-migration-recon).
+
+## The problem
+
+SAP ends mainstream maintenance in 2027 for ECC 6.0 with enhancement packages 6 to 8. For older packages it ended in 2025. So many companies are moving to S/4HANA, and before the switch somebody in finance has to sign that every vendor, every open item and every balance arrived.
+
+Comparing totals is not enough. If one invoice is 50 euros too high and another 50 too low, the total agrees and two vendors get the wrong money. Comparing records is not enough either: a mistake nobody wrote a check for is never reported.
+
+So this does both. The effects of the single findings must add up to the difference in the totals. If a cent is left over, a check is missing, and that alone blocks the go-live.
+
+## Where 218,562.35 euros went
+
+In the first practice load, the new system shows less debt than the old one. That is not good news: most of it is bills nobody would pay.
+
+| Cause | Items | Effect on the debt, in euros |
+|---|---:|---:|
+| Missing, vendor never loaded | 19 | −161,012.79 |
+| Missing, no known cause | 4 | −63,117.50 |
+| Sign reversed | 4 | −20,621.32 |
+| Loaded twice | 2 | +18,794.60 |
+| Not open in ECC | 3 | +7,368.75 |
+| Wrong amount | 5 | +25.90 |
+| Rounding | 8 | +0.01 |
+| **Total** | **45** | **−218,562.35** |
+| **Left unexplained** | | **0.00** |
+
+**19 of the 23 missing items have one cause.** They belong to three vendors that were never loaded. Load those vendors first and the items can follow. A list of 23 errors does not say that.
+
+```{=html}
+<div class="shots single">
+  <figure><img src="../images/recon-rule.png" alt="The finding Sign reversed: why it matters, what to do, and four records with old value, new value and effect"><figcaption>One finding in the report: why it matters, what to do, and the records with the part that changed marked</figcaption></figure>
+</div>
+```
+
+## What totals cannot show
+
+- **An invoice on the wrong vendor.** The amount is right and the ledger balances, but the wrong company gets paid.
+- **A changed bank account.** No total moves at all. It is critical anyway, because the next payment run would use it.
+- **A trial balance of zero.** SAP does not accept an unbalanced posting, so the new trial balance is zero even after a bad load. The error sits on the clearing accounts the migration posts against. In the first load, one company has 283,338.45 euros there. The findings explain that amount, and it still blocks the go-live until it is cleared.
+
+The second load shows why counting findings is not enough. They fall from 79 to 34, but the money going to the wrong vendor rises from 3,737.61 to 26,713.04 euros.
+
+## How I know it is right
+
+- <mark>79 planted mistakes, 79 found</mark>, and nothing reported that was not there. The generator writes the answer key; the engine never reads it.
+- <mark>100 automated tests</mark>. They include 25 random companies with random mistakes, files damaged by hand, and two errors that cancel each other out.
+- Eight checks move money. The tests remove each one in turn and confirm that the totals stop adding up and the answer turns to no-go.
+
+## What it does not prove
+
+- I have not worked on a live S/4HANA migration, and this has never run on one.
+- It covers vendors, their open items and account balances, in one currency. Customers, assets, stock and history are not in it. Payment terms, due dates, payment blocks and down payments are not checked.
+- It assumes the load posts on the key date, keeps the document date, and stores the old keys in `BPEXT` and `ZUONR`. A real project may keep them somewhere else, and that is the first thing I would ask.
+- The files are simplified. In a real system, tax numbers, IBANs and countries come from tables of their own.
+
+If you have done one of these for real, I would like to know [what you would check first](../about.qmd).
+
+## What is compared
+
+| | SAP ECC | SAP S/4HANA | Matched by |
+|---|---|---|---|
+| **Vendors** | `LFA1`, `LFBK` | Business partner, `BUT000`, `BUT0BK` | Old vendor number, kept in `BPEXT` |
+| **Open items** | `BSIK` | `ACDOCA`, vendor lines | Company code and old document key, kept in `ZUONR` |
+| **Balances** | Account balances | `ACDOCA`, by account | An account map, where old accounts may merge |
+
+The two sides do not speak the same language. ECC keeps every amount positive and puts debit or credit in a separate field, `SHKZG`. S/4HANA keeps a signed amount. The old files say `1.234,56-` and `31.12.2026`, the new ones `-1234.56` and `20261231`. The loader reads both strictly: a value in an unexpected format stops the run and names the file and line. It never guesses.
+
+```{=html}
+<div class="code-tour">
+  <div class="ct-head"><span class="ct-dots"><i></i><i></i><i></i></span><span class="ct-file">sap-migration-recon (shortened)</span></div>
+  <div class="ct-tabs">
+    <button class="ct-tab on">SQL: posted to the wrong vendor</button>
+    <button class="ct-tab">Python: what is left unexplained</button>
+    <button class="ct-tab">What blocks the go-live</button>
+  </div>
+  <div class="ct-body">
+    <div class="ct-panel on">
+      <pre><span class="kw">SELECT</span> i.bukrs, i.key,
+       <span class="st">'vendor '</span> || i.lifnr  <span class="kw">AS</span> legacy,
+       <span class="st">'vendor '</span> || p.bpext  <span class="kw">AS</span> target,
+       0                    <span class="kw">AS</span> impact
+<span class="kw">FROM</span> item_pair i
+<span class="kw">LEFT JOIN</span> tgt_partner p <span class="kw">ON</span> p.partner = i.partner
+<span class="kw">WHERE</span> p.bpext <span class="kw">IS NOT</span> i.lifnr;</pre>
+      <div class="ct-note"><h5>The one totals cannot see</h5>The amount is right and the ledger balances. Only the vendor is wrong, so the wrong company gets paid. No control total moves, which is why this check exists.</div>
+    </div>
+    <div class="ct-panel">
+      <pre><span class="kw">class</span> <span class="fn">Control</span>:
+    <span class="kw">def</span> <span class="fn">difference</span>(self):
+        <span class="kw">return</span> self.actual - self.expected
+
+    <span class="kw">def</span> <span class="fn">unexplained</span>(self):
+        <span class="cm"># explained = the sum of the findings' effects</span>
+        <span class="kw">return</span> self.difference - self.explained</pre>
+      <div class="ct-note"><h5>Integers all the way</h5>Money is kept in cents, so zero means zero. The tests delete each check that carries money, one at a time, and confirm that this number stops being zero.</div>
+    </div>
+    <div class="ct-panel">
+      <pre>[tolerance]
+amount_cents = 5         <span class="cm"># closer than this is rounding</span>
+
+[signoff]
+max_critical = 0
+max_high = 0
+max_medium = 5           <span class="cm"># accepted, with a named owner</span>
+unexplained_cents = 0    <span class="cm"># every cent needs a finding</span></pre>
+      <div class="ct-note"><h5>The business decides, not the code</h5>What counts as rounding and what stops the go-live sits in one short file a controller can read and change.</div>
+    </div>
+  </div>
+</div>
+```
+
+```{=html}
+<p class="stack-line"><strong>Stack:</strong> SQL (SQLite), Python standard library, pytest (100 tests), GitHub Actions</p>
+```
