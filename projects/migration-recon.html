@@ -1,0 +1,860 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.11.10">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+<meta name="dcterms.date" content="2026-12-23">
+<meta name="description" content="A worked example on synthetic data: 18 SQL checks compare SAP ECC extracts with S/4HANA, and the findings must explain every cent of difference before the answer is go.">
+
+<title>Did Everything Arrive? Reconciling an SAP Migration – Riccardo Cammarata</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+</style>
+
+
+<script src="../site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="../site_libs/clipboard/clipboard.min.js"></script>
+<script src="../site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="../site_libs/quarto-search/fuse.min.js"></script>
+<script src="../site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="../">
+<link href="../images/favicon.png" rel="icon" type="image/png">
+<script src="../site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="../site_libs/quarto-html/scrollable-regions/scrollable-regions.js" type="module"></script>
+<script src="../site_libs/quarto-html/popper.min.js"></script>
+<script src="../site_libs/quarto-html/tippy.umd.min.js"></script>
+<link href="../site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-dark-b53b6a6d69e315a8c5f9298bf5b25a1f.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="../site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="../site_libs/bootstrap/bootstrap-ca06dfd0c285a24e7a5e19006c07f982.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="dark">
+<script id="quarto-search-options" type="application/json">{
+  "location": "navbar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "end",
+  "type": "overlay",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "No results",
+    "search-matching-documents-text": "matching documents",
+    "search-copy-link-title": "Copy link to search",
+    "search-hide-matches-text": "Hide additional matches",
+    "search-more-match-text": "more match in this document",
+    "search-more-matches-text": "more matches in this document",
+    "search-clear-button-title": "Clear",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancel",
+    "search-submit-button-title": "Submit",
+    "search-label": "Search"
+  }
+}</script>
+<style>html{ scroll-behavior: smooth; }</style>
+</head><body class="nav-fixed fullcontent quarto-light"><a id="quarto-skip-link" class="visually-hidden-focusable" href="#quarto-document-content">Skip to main content</a>﻿<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,500;12..96,600;12..96,700&amp;family=Figtree:wght@400;500;600&amp;display=swap" rel="stylesheet">
+<meta name="theme-color" content="#0A0E17">
+<meta name="color-scheme" content="dark">
+<style>@property --a { syntax: "<angle>"; inherits: false; initial-value: 0deg; }</style>
+
+
+
+
+
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+    <nav class="navbar navbar-expand-lg " data-bs-theme="dark" aria-label="Site">
+      <div class="navbar-container container-fluid">
+      <div class="navbar-brand-container mx-auto">
+    <a href="../index.html" class="navbar-brand navbar-brand-logo">
+    <img src="../images/riccardo.jpg" alt="" class="navbar-logo light-content">
+    <img src="../images/riccardo.jpg" alt="" class="navbar-logo dark-content">
+    </a>
+    <a class="navbar-brand" href="../index.html">
+    <span class="navbar-title">Riccardo Cammarata</span>
+    </a>
+  </div>
+          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" aria-expanded="false" aria-label="Toggle navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+  <span class="navbar-toggler-icon"></span>
+</button>
+          <div class="collapse navbar-collapse" id="navbarCollapse">
+            <ul class="navbar-nav navbar-nav-scroll me-auto">
+  <li class="nav-item">
+    <a class="nav-link" href="../index.html"> 
+<span class="menu-text">Home</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../projects/index.html"> 
+<span class="menu-text">Projects</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../about.html"> 
+<span class="menu-text">About</span></a>
+  </li>  
+</ul>
+            <ul class="navbar-nav navbar-nav-scroll ms-auto">
+  <li class="nav-item compact">
+    <a class="nav-link" href="https://github.com/Ris8-it"> <i class="bi bi-github" role="img" aria-label="GitHub">
+</i> 
+<span class="menu-text"></span></a>
+  </li>  
+  <li class="nav-item compact">
+    <a class="nav-link" href="https://www.linkedin.com/in/riccardo-cammarata-00s"> <i class="bi bi-linkedin" role="img" aria-label="LinkedIn">
+</i> 
+<span class="menu-text"></span></a>
+  </li>  
+</ul>
+          </div> <!-- /navcollapse -->
+            <div class="quarto-navbar-tools">
+</div>
+            <div id="quarto-search" class="" title="Search"></div>
+      </div> <!-- /container-fluid -->
+    </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article page-navbar">
+<!-- sidebar -->
+<!-- margin-sidebar -->
+    
+<!-- main -->
+<main class="content" id="quarto-document-content" tabindex="-1">
+
+<header id="title-block-header" class="quarto-title-block default">
+<div class="quarto-title">
+<h1 class="title">Did Everything Arrive? Reconciling an SAP Migration</h1>
+  <div class="quarto-categories">
+    <div class="quarto-category">SAP S/4HANA</div>
+    <div class="quarto-category">SQL</div>
+    <div class="quarto-category">Python</div>
+    <div class="quarto-category">Reconciliation</div>
+  </div>
+  </div>
+
+<div>
+  <div class="description">
+    A worked example on synthetic data: 18 SQL checks compare SAP ECC extracts with S/4HANA, and the findings must explain every cent of difference before the answer is go.
+  </div>
+</div>
+
+
+<div class="quarto-title-meta">
+
+    
+    <div>
+    <div class="quarto-title-meta-heading">Published</div>
+    <div class="quarto-title-meta-contents">
+      <p class="date">December 23, 2026</p>
+    </div>
+  </div>
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<span class="status-line dev"><span class="dot"></span>Worked example · synthetic data, open code</span>
+<p><em>This is not a client project. The company is invented and I planted the mistakes, so anyone can check whether the tool finds them.</em></p>
+<p><strong><a href="https://ris8-it.github.io/sap-migration-recon/">Open the report →</a></strong> or <a href="https://github.com/Ris8-it/sap-migration-recon">read the code</a>.</p>
+<section id="the-problem" class="level2">
+<h2 data-anchor-id="the-problem">The problem</h2>
+<p>SAP ends mainstream maintenance in 2027 for ECC 6.0 with enhancement packages 6 to 8. For older packages it ended in 2025. So many companies are moving to S/4HANA, and before the switch somebody in finance has to sign that every vendor, every open item and every balance arrived.</p>
+<p>Comparing totals is not enough. If one invoice is 50 euros too high and another 50 too low, the total agrees and two vendors get the wrong money. Comparing records is not enough either: a mistake nobody wrote a check for is never reported.</p>
+<p>So this does both. The effects of the single findings must add up to the difference in the totals. If a cent is left over, a check is missing, and that alone blocks the go-live.</p>
+</section>
+<section id="where-218562.35-euros-went" class="level2">
+<h2 data-anchor-id="where-218562.35-euros-went">Where 218,562.35 euros went</h2>
+<p>In the first practice load, the new system shows less debt than the old one. That is not good news: most of it is bills nobody would pay.</p>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th>Cause</th>
+<th style="text-align: right;">Items</th>
+<th style="text-align: right;">Effect on the debt, in euros</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Missing, vendor never loaded</td>
+<td style="text-align: right;">19</td>
+<td style="text-align: right;">−161,012.79</td>
+</tr>
+<tr class="even">
+<td>Missing, no known cause</td>
+<td style="text-align: right;">4</td>
+<td style="text-align: right;">−63,117.50</td>
+</tr>
+<tr class="odd">
+<td>Sign reversed</td>
+<td style="text-align: right;">4</td>
+<td style="text-align: right;">−20,621.32</td>
+</tr>
+<tr class="even">
+<td>Loaded twice</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">+18,794.60</td>
+</tr>
+<tr class="odd">
+<td>Not open in ECC</td>
+<td style="text-align: right;">3</td>
+<td style="text-align: right;">+7,368.75</td>
+</tr>
+<tr class="even">
+<td>Wrong amount</td>
+<td style="text-align: right;">5</td>
+<td style="text-align: right;">+25.90</td>
+</tr>
+<tr class="odd">
+<td>Rounding</td>
+<td style="text-align: right;">8</td>
+<td style="text-align: right;">+0.01</td>
+</tr>
+<tr class="even">
+<td><strong>Total</strong></td>
+<td style="text-align: right;"><strong>45</strong></td>
+<td style="text-align: right;"><strong>−218,562.35</strong></td>
+</tr>
+<tr class="odd">
+<td><strong>Left unexplained</strong></td>
+<td style="text-align: right;"></td>
+<td style="text-align: right;"><strong>0.00</strong></td>
+</tr>
+</tbody>
+</table>
+<p><strong>19 of the 23 missing items have one cause.</strong> They belong to three vendors that were never loaded. Load those vendors first and the items can follow. A list of 23 errors does not say that.</p>
+<div class="shots single">
+  <figure class="figure"><img src="../images/recon-rule.png" alt="The finding Sign reversed: why it matters, what to do, and four records with old value, new value and effect" class="figure-img"><figcaption>One finding in the report: why it matters, what to do, and the records with the part that changed marked</figcaption></figure>
+</div>
+</section>
+<section id="what-totals-cannot-show" class="level2">
+<h2 data-anchor-id="what-totals-cannot-show">What totals cannot show</h2>
+<ul>
+<li><strong>An invoice on the wrong vendor.</strong> The amount is right and the ledger balances, but the wrong company gets paid.</li>
+<li><strong>A changed bank account.</strong> No total moves at all. It is critical anyway, because the next payment run would use it.</li>
+<li><strong>A trial balance of zero.</strong> SAP does not accept an unbalanced posting, so the new trial balance is zero even after a bad load. The error sits on the clearing accounts the migration posts against. In the first load, one company has 283,338.45 euros there. The findings explain that amount, and it still blocks the go-live until it is cleared.</li>
+</ul>
+<p>The second load shows why counting findings is not enough. They fall from 79 to 34, but the money going to the wrong vendor rises from 3,737.61 to 26,713.04 euros.</p>
+</section>
+<section id="how-i-know-it-is-right" class="level2">
+<h2 data-anchor-id="how-i-know-it-is-right">How I know it is right</h2>
+<ul>
+<li><mark>79 planted mistakes, 79 found</mark>, and nothing reported that was not there. The generator writes the answer key; the engine never reads it.</li>
+<li><mark>100 automated tests</mark>. They include 25 random companies with random mistakes, files damaged by hand, and two errors that cancel each other out.</li>
+<li>Eight checks move money. The tests remove each one in turn and confirm that the totals stop adding up and the answer turns to no-go.</li>
+</ul>
+</section>
+<section id="what-it-does-not-prove" class="level2">
+<h2 data-anchor-id="what-it-does-not-prove">What it does not prove</h2>
+<ul>
+<li>I have not worked on a live S/4HANA migration, and this has never run on one.</li>
+<li>It covers vendors, their open items and account balances, in one currency. Customers, assets, stock and history are not in it. Payment terms, due dates, payment blocks and down payments are not checked.</li>
+<li>It assumes the load posts on the key date, keeps the document date, and stores the old keys in <code>BPEXT</code> and <code>ZUONR</code>. A real project may keep them somewhere else, and that is the first thing I would ask.</li>
+<li>The files are simplified. In a real system, tax numbers, IBANs and countries come from tables of their own.</li>
+</ul>
+<p>If you have done one of these for real, I would like to know <a href="../about.html">what you would check first</a>.</p>
+</section>
+<section id="what-is-compared" class="level2">
+<h2 data-anchor-id="what-is-compared">What is compared</h2>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 25%">
+<col style="width: 25%">
+<col style="width: 25%">
+<col style="width: 25%">
+</colgroup>
+<thead>
+<tr class="header">
+<th></th>
+<th>SAP ECC</th>
+<th>SAP S/4HANA</th>
+<th>Matched by</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><strong>Vendors</strong></td>
+<td><code>LFA1</code>, <code>LFBK</code></td>
+<td>Business partner, <code>BUT000</code>, <code>BUT0BK</code></td>
+<td>Old vendor number, kept in <code>BPEXT</code></td>
+</tr>
+<tr class="even">
+<td><strong>Open items</strong></td>
+<td><code>BSIK</code></td>
+<td><code>ACDOCA</code>, vendor lines</td>
+<td>Company code and old document key, kept in <code>ZUONR</code></td>
+</tr>
+<tr class="odd">
+<td><strong>Balances</strong></td>
+<td>Account balances</td>
+<td><code>ACDOCA</code>, by account</td>
+<td>An account map, where old accounts may merge</td>
+</tr>
+</tbody>
+</table>
+<p>The two sides do not speak the same language. ECC keeps every amount positive and puts debit or credit in a separate field, <code>SHKZG</code>. S/4HANA keeps a signed amount. The old files say <code>1.234,56-</code> and <code>31.12.2026</code>, the new ones <code>-1234.56</code> and <code>20261231</code>. The loader reads both strictly: a value in an unexpected format stops the run and names the file and line. It never guesses.</p>
+<div class="code-tour">
+  <div class="ct-head"><span class="ct-dots"><i></i><i></i><i></i></span><span class="ct-file">sap-migration-recon (shortened)</span></div>
+  <div class="ct-tabs">
+    <button class="ct-tab on">SQL: posted to the wrong vendor</button>
+    <button class="ct-tab">Python: what is left unexplained</button>
+    <button class="ct-tab">What blocks the go-live</button>
+  </div>
+  <div class="ct-body">
+    <div class="ct-panel on">
+      <pre><span class="kw">SELECT</span> i.bukrs, i.key,
+       <span class="st">'vendor '</span> || i.lifnr  <span class="kw">AS</span> legacy,
+       <span class="st">'vendor '</span> || p.bpext  <span class="kw">AS</span> target,
+       0                    <span class="kw">AS</span> impact
+<span class="kw">FROM</span> item_pair i
+<span class="kw">LEFT JOIN</span> tgt_partner p <span class="kw">ON</span> p.partner = i.partner
+<span class="kw">WHERE</span> p.bpext <span class="kw">IS NOT</span> i.lifnr;</pre>
+      <div class="ct-note"><h5>The one totals cannot see</h5>The amount is right and the ledger balances. Only the vendor is wrong, so the wrong company gets paid. No control total moves, which is why this check exists.</div>
+    </div>
+    <div class="ct-panel">
+      <pre><span class="kw">class</span> <span class="fn">Control</span>:
+    <span class="kw">def</span> <span class="fn">difference</span>(self):
+        <span class="kw">return</span> self.actual - self.expected
+
+    <span class="kw">def</span> <span class="fn">unexplained</span>(self):
+        <span class="cm"># explained = the sum of the findings' effects</span>
+        <span class="kw">return</span> self.difference - self.explained</pre>
+      <div class="ct-note"><h5>Integers all the way</h5>Money is kept in cents, so zero means zero. The tests delete each check that carries money, one at a time, and confirm that this number stops being zero.</div>
+    </div>
+    <div class="ct-panel">
+      <pre>[tolerance]
+amount_cents = 5         <span class="cm"># closer than this is rounding</span>
+
+[signoff]
+max_critical = 0
+max_high = 0
+max_medium = 5           <span class="cm"># accepted, with a named owner</span>
+unexplained_cents = 0    <span class="cm"># every cent needs a finding</span></pre>
+      <div class="ct-note"><h5>The business decides, not the code</h5>What counts as rounding and what stops the go-live sits in one short file a controller can read and change.</div>
+    </div>
+  </div>
+</div>
+<p class="stack-line"><strong>Stack:</strong> SQL (SQLite), Python standard library, pytest (100 tests), GitHub Actions</p>
+
+
+</section>
+
+</main> <!-- /main -->
+<script src="../assets/site.js" defer=""></script>
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copied!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copied!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp("https:\/\/Ris8-it\.github\.io\/RC_Portfolio\/");
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+      window.quartoDecorateExternalLinks = function (root) {
+     var links = (root || window.document).querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+          if (!link.classList.contains('no-external-icon')) {
+          }
+        }
+      }
+      };
+      window.quartoDecorateExternalLinks(window.document);
+    // Esc closes the popup (WCAG 1.4.13) and focus leaving both trigger and
+    // popup closes it (WCAG 2.4.11); tippy handles neither for interactive popups.
+    const hideOnEscAndFocusOut = {
+      name: 'hideOnEscAndFocusOut',
+      defaultValue: true,
+      fn(instance) {
+        const dismiss = () => {
+          // A show scheduled by the trigger delay would otherwise reopen it
+          instance.clearDelayTimeouts();
+          instance.hide();
+        };
+        const onKeyDown = (event) => {
+          if (event.key !== 'Escape') {
+            return;
+          }
+          // Keep Esc from also reaching page handlers (e.g. reveal.js overview),
+          // except an open reveal.js slide menu, which Esc should close too.
+          // The menu handles keys only when its keyboard option is on.
+          const menuHandlesEsc = window.Reveal?.getPlugin?.('menu')?.isOpen() &&
+            window.Reveal.getConfig().menu?.keyboard !== false;
+          if (!menuHandlesEsc) {
+            event.stopPropagation();
+          }
+          if (instance.popper.contains(window.document.activeElement)) {
+            // Disabled while refocusing so the focus trigger does not reopen it
+            instance.disable();
+            instance.reference.focus();
+            instance.enable();
+          }
+          dismiss();
+        };
+        const onFocusOut = (event) => {
+          const target = event.relatedTarget;
+          if (target && !instance.reference.contains(target) &&
+              !instance.popper.contains(target)) {
+            dismiss();
+          }
+        };
+        // On the trigger too: a click trigger (code-annotations: select) has no
+        // blur handling. Attached for the instance's lifetime so leaving the
+        // trigger also cancels a show still pending on the trigger delay.
+        instance.reference.addEventListener('focusout', onFocusOut);
+        return {
+          onShow() {
+            window.document.addEventListener('keydown', onKeyDown, true);
+            instance.popper.addEventListener('focusout', onFocusOut);
+          },
+          onHide() {
+            window.document.removeEventListener('keydown', onKeyDown, true);
+            instance.popper.removeEventListener('focusout', onFocusOut);
+          },
+          onDestroy() {
+            instance.reference.removeEventListener('focusout', onFocusOut);
+          },
+        };
+      },
+    };
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+        plugins: [hideOnEscAndFocusOut],
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          // Each band is positioned against its own containing block, which is
+          // not the offsetParent of the lines, so place it from client rects.
+          const placeBand = (band, firstEl, lastEl, codeBlock) => {
+            const container = band.offsetParent;
+            if (container === null) {
+              return;
+            }
+            const containerRect = container.getBoundingClientRect();
+            // Reveal.js scales slides with a transform, so convert client
+            // pixels back to the CSS pixels of the container.
+            const scale = containerRect.height / container.offsetHeight || 1;
+            const firstRect = firstEl.getBoundingClientRect();
+            const lastRect = lastEl.getBoundingClientRect();
+            const top = (firstRect.top - containerRect.top) / scale - container.clientTop + container.scrollTop;
+            const height = (lastRect.bottom - firstRect.top) / scale;
+            band.style.top = top - 2 + "px";
+            band.style.height = height + 4 + "px";
+            if (codeBlock) {
+              // Without the copy button wrapper, the containing block is wider
+              // than the code block, so span the code block explicitly.
+              const blockRect = codeBlock.getBoundingClientRect();
+              band.style.left = (blockRect.left - containerRect.left) / scale - container.clientLeft + container.scrollLeft + "px";
+              band.style.width = blockRect.width / scale + "px";
+            }
+          };
+          if (lineIds.length > 0) {
+            const el = window.document.getElementById(lineIds[0]);
+            const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+            const parent = el.parentElement.parentElement;
+            // cook up a div (if necessary) and position it
+            let div = window.document.getElementById("code-annotation-line-highlight");
+            if (div === null) {
+              div = window.document.createElement("div");
+              div.setAttribute("id", "code-annotation-line-highlight");
+              div.style.position = 'absolute';
+              parent.appendChild(div);
+            }
+            placeBand(div, el, lastEl, parent.closest("div.sourceCode") || parent);
+            let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+            if (gutterDiv === null) {
+              gutterDiv = window.document.createElement("div");
+              gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+              gutterDiv.style.position = 'absolute';
+              const codeCell = window.document.getElementById(targetCell);
+              const gutter = codeCell.querySelector('.code-annotation-gutter');
+              gutter.appendChild(gutterDiv);
+            }
+            placeBand(gutterDiv, el, lastEl);
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+  <script type="application/javascript">
+  window.quartoScrollableRegionsLabels = {"code":"Scrollable code","output":"Scrollable output"};
+  </script>
+</div> <!-- /content -->
+<footer class="footer">
+  <div class="nav-footer">
+    <div class="nav-footer-left">
+<p>Riccardo Cammarata · Mechelen, Belgium</p>
+</div>   
+    <div class="nav-footer-center">
+      &nbsp;
+    </div>
+    <div class="nav-footer-right">
+<p>riccardocammarata00@gmail.com</p>
+</div>
+  </div>
+</footer>
+
+
+
+
+<script src="../site_libs/quarto-html/zenscroll-min.js"></script>
+</body></html>
